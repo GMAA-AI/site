@@ -243,3 +243,7 @@ main.homeBody{padding:0}
 #is-gmaa-the-solution{margin-bottom:36px}
 #what-it-does-not-claim{margin-top:32px}
 #faq summary{font-size:1.25rem;line-height:1.35}
+
+.release{background:#102f32;color:#fff;padding:16px 0;line-height:1.8}
+.release a{text-underline-offset:4px;text-decoration-color:#ff9568}
+footer .license{margin-top:24px;font-size:.94rem;color:#e1edeb;line-height:1.6}
