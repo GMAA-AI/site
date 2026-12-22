@@ -1,66 +1,26 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Second Empty Chair: Why Your AI's Context Window Is an Ungoverned System | GMAA</title>
-<meta name="description" content="AI session degradation is not a capacity problem. It is an ungoverned commit process at the context boundary. The context window is a coherence boundary with no writer, no set, and no seat. A GMAA field note by Israel Heskiel.">
-<meta name="author" content="Israel Heskiel">
-<link rel="canonical" href="https://gmaa.ai/second-empty-chair.html"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta property="og:type" content="article"><meta property="og:site_name" content="GMAA, Governed Multi-Agent Architecture">
-<meta property="og:title" content="The Second Empty Chair: Why Your AI's Context Window Is an Ungoverned System"><meta property="og:description" content="Session degradation is an authorization problem wearing a capacity problem's clothes. The context window is a coherence boundary with no writer, no set, and no seat."><meta property="og:url" content="https://gmaa.ai/second-empty-chair.html"><meta property="og:image" content="https://gmaa.ai/second-empty-chair-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="627">
-<meta property="og:image:alt" content="A ledger of ratified entries beside a dark half holding a question mark: GMAA closes one half of the context problem; the other is still mathematics."><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="article:published_time" content="2026-08-14"><meta property="article:author" content="Israel Heskiel">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The Second Empty Chair: Why Your AI's Context Window Is an Ungoverned System"><meta name="twitter:description" content="Session degradation is an authorization problem wearing a capacity problem's clothes. The context window is a coherence boundary with no writer, no set, and no seat."><meta name="twitter:image" content="https://gmaa.ai/second-empty-chair-card.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The Second Empty Chair: Why Your AI's Context Window Is an Ungoverned System", "description": "AI session degradation is not a capacity problem. It is an ungoverned commit process at the context boundary. The context window is a coherence boundary with no writer, no set, and no seat.", "url": "https://gmaa.ai/second-empty-chair.html", "inLanguage": "en", "datePublished": "2026-08-14", "dateModified": "2026-08-17", "author": {"@type": "Person", "name": "Israel Heskiel", "@id": "https://gmaa.ai/#founder"}, "publisher": {"@type": "Organization", "name": "GMAA", "url": "https://gmaa.ai/", "@id": "https://gmaa.ai/#org"}, "isPartOf": {"@type": "WebSite", "name": "GMAA", "url": "https://gmaa.ai/"}, "citation": [{"@type": "CreativeWork", "name": "Context Rot: How Increasing Input Tokens Impacts LLM Performance", "author": "Hong, Troynikov, Huber", "publisher": "Chroma", "datePublished": "2025-07", "url": "https://research.trychroma.com/context-rot"}, {"@type": "CreativeWork", "name": "Effective Context Engineering for AI Agents", "publisher": "Anthropic", "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents"}]}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Why do long AI sessions degrade?", "acceptedAnswer": {"@type": "Answer", "text": "Because everything commits into the context window the moment it is produced: drafts, failed tool calls, dead ends, subagent noise. No entry is reviewed against what is already there, so individually fine entries accumulate into jointly incoherent state. Research calls the result context rot: reliability drops as input grows even when every relevant fact remains retrievable."}}, {"@type": "Question", "name": "Is the context window a governance problem or a capacity problem?", "acceptedAnswer": {"@type": "Answer", "text": "Both, but the fixable half is governance. The window is a coherence boundary, a set of shared state whose invariants must hold together, and today it has no writer, no check at the set level, and no accountable seat over what commits. The capacity half, quadratic attention cost, is architectural and falls only to different mathematics. Bigger windows do not fix pollution. They give it more room."}}, {"@type": "Question", "name": "What would a governed context window look like?", "acceptedAnswer": {"@type": "Answer", "text": "The draft, meaning deliberation, tool noise, and dead ends, lives in a working space and never enters the boundary. What commits is the ratified set: decisions reached, state resolved, facts established as durable. An accountable human ratifies the retention regime once; machinery enforces it per set at machine speed; flagged exceptions wait for the human or never land."}}, {"@type": "Question", "name": "Does this fix the quadratic cost of attention?", "acceptedAnswer": {"@type": "Answer", "text": "No, and it does not claim to. A governed window still pays full attention cost on whatever it holds; state that must be reasoned over jointly must still sit together. Governance controls what enters the window; attention cost is a function of how much is present. The two are orthogonal, which is also why the approach needs no change to the model: it removes pollution, not the ceiling."}}, {"@type": "Question", "name": "Is this a replacement for compaction or retrieval memory?", "acceptedAnswer": {"@type": "Answer", "text": "It is a layer above them, not a substitute. Compaction and retrieval evaluate items one at a time. The missing move is set-level authorization on top of that review of each item, never instead of it. Under a governed boundary, compaction and retrieval still run, but what they operate on is ratified state rather than raw transcript, and an accountable human owns the regime that decides what survives."}}, {"@type": "Question", "name": "Who ratifies the set, a human or an agent?", "acceptedAnswer": {"@type": "Answer", "text": "The seat is an office. What fills it depends on the boundary. At the context boundary, a human writes the retention regime once and owns it. Machinery then ratifies each pending set against that regime at machine speed. Only the exceptions the regime cannot settle go to the human. The ratifier of each set here is machinery working under a regime a human owns. It is not a person approving every set. Two things never move to the machine: writing the regime and the standing power to revoke it. Inspectability is not authorization. A memory a human can read is not a regime a human has ratified and answers for."}}]}</script>
-<style>
-html,body{margin:0}
-body{margin:0}
-a{color:inherit}
-::selection{background:#0F7A5A;color:#fff}
-.toc a{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.02em;color:#7E8A90;text-decoration:none;padding:5px 0 5px 12px;border-left:2px solid transparent;line-height:1.35;transition:color .15s,border-color .15s}
-.toc a:hover{color:#131A1F}
-.toc .sep{font-family:'IBM Plex Mono',monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:#B7BEC1;margin:14px 0 4px 12px}
-.eyebrow{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#7E8A90;margin:0 0 14px}
-.art a{color:#C24A32;text-decoration:underline;text-underline-offset:2px}
-.art h1{font-family:'Source Serif 4',serif;font-weight:700;letter-spacing:-.018em;line-height:1.08;font-size:clamp(30px,4.2vw,44px);margin:0 0 14px}
-.art h2{font-family:'Source Serif 4',serif;font-weight:600;letter-spacing:-.012em;font-size:clamp(22px,2.3vw,29px);line-height:1.18;margin:50px 0 14px;padding-top:24px;border-top:1px solid #DDE3E5;scroll-margin-top:24px}
-.art p,.art li{font-size:16.5px;line-height:1.72;color:#2C363C;max-width:72ch}
-.art li{margin:6px 0}
-.art strong{color:#131A1F;font-weight:600}
-.art em{font-style:italic}
-.callout{border:1px solid #DDE3E5;border-left:3px solid #B0701A;background:#fff;border-radius:0 8px 8px 0;padding:18px 22px;margin:24px 0}
-.callout p{margin:0;max-width:72ch}
-.aside-lede{color:#3F4B52;max-width:70ch;font-size:15.5px;line-height:1.7}
-.byline{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;color:#7E8A90;margin:0 0 26px}
-.byline b{color:#131A1F;font-weight:500}
-.fnotes{border-top:1px solid #DDE3E5;margin-top:44px;padding-top:16px}
-.fnotes p{font-size:13.5px;color:#7E8A90;line-height:1.6;max-width:80ch}
-.fnotes .fnum{font-family:'IBM Plex Mono',monospace;color:#0F7A5A;margin-right:6px}
-sup a{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#0F7A5A;text-decoration:none}
-.faq p.q{font-family:'Source Serif 4',serif;font-weight:600;font-size:18px;color:#131A1F;margin:0 0 8px}
-.faq p.a{font-size:15.5px;color:#3F4B52;margin:0;max-width:70ch;line-height:1.65}
-.faq>div{padding:18px 0;border-bottom:1px solid #DDE3E5}
-.footlink{color:#0F7A5A;text-decoration:none}.footlink:hover{text-decoration:underline}
-@media(max-width:960px){.gmaa-grid{grid-template-columns:1fr !important}.gmaa-toc{display:none !important}}
-</style></head>
-<body><div style="background: rgb(244, 246, 247); color: rgb(19, 26, 31); font-family: &quot;Source Serif 4&quot;, Georgia, serif; min-height: 100vh;"><div style="width: min(1220px, 92vw); margin: 0px auto;">
-<header style="display: flex; flex-wrap: wrap; gap: 14px 20px; justify-content: space-between; align-items: center; padding: 22px 2px 20px; border-bottom: 1px solid rgb(221, 227, 229);">
-    <a href="/" style="display: flex; align-items: center; gap: 13px; text-decoration: none;">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="4" height="17" fill="#B0701A"></rect><rect x="11" y="4" width="4" height="17" fill="#B0701A"></rect><rect x="18" y="4" width="4" height="17" fill="#B0701A"></rect><rect x="4" y="24" width="18" height="4" fill="#0F7A5A"></rect></svg>
-      <span style="display: flex; flex-direction: column; line-height: 1.02;">
-        <span style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-weight: 700; font-size: 22px; color: rgb(19, 26, 31);">GMAA</span>
-        <span style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgb(126, 138, 144); margin-top: 3px;">Governed Multi-Agent Architecture</span>
-      </span>
-    </a>
-    <nav style="display:flex;flex-wrap:wrap;gap:7px 17px;font-family:&quot;IBM Plex Mono&quot;,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;align-items:center"><a href="/thesis.html" style="color:#3F4B52;text-decoration:none">Thesis</a><a href="/canon.html" style="color:#3F4B52;text-decoration:none">Architecture</a><a href="/how-it-works.html" style="color:#3F4B52;text-decoration:none">How it works</a><a href="/applications.html" style="color:#3F4B52;text-decoration:none">Use cases</a><a href="/field-notes.html" style="color:#131A1F;font-weight:700;text-decoration:none">Field notes</a> <a href="https://github.com/gmaa-ai/gmaa" style="color:#0F7A5A;text-decoration:none;border:1px solid #0F7A5A;border-radius:6px;padding:6px 12px;font-weight:500">Get the code</a></nav>
-  </header>
-<div class="gmaa-grid" style="display: grid; grid-template-columns: 236px 1fr; gap: clamp(32px, 4vw, 60px); padding: 44px 2px 0px;">
-<aside class="gmaa-toc" style="align-self: start; position: sticky; top: 26px; max-height: calc(-52px + 100vh); overflow-y: auto;">
-<div style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(126, 138, 144); margin: 0px 0px 12px;">Contents</div>
-<nav class="toc">
+<!doctype html><html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Second Empty Chair | Who Governs AI Context?</title>
+<meta name="description" content="Israel Heskiel explores why long AI sessions lose track of decisions and proposes a way to govern what an AI system keeps in its context window.">
+<link rel="canonical" href="https://gmaa.ai/second-empty-chair.html">
+<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/span.webp" as="image" fetchpriority="high">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GMAA.AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="The Second Empty Chair | Who Governs AI Context?">
+<meta property="og:description" content="Israel Heskiel explores why long AI sessions lose track of decisions and proposes a way to govern what an AI system keeps in its context window.">
+<meta property="og:url" content="https://gmaa.ai/second-empty-chair.html">
+<meta property="og:image" content="https://gmaa.ai/span.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The Second Empty Chair | Who Governs AI Context?">
+<meta name="twitter:description" content="Israel Heskiel explores why long AI sessions lose track of decisions and proposes a way to govern what an AI system keeps in its context window.">
+<meta name="twitter:image" content="https://gmaa.ai/span.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://gmaa.ai/#site", "name": "GMAA.AI", "alternateName": "Governed Multi-Agent Architecture", "url": "https://gmaa.ai/", "inLanguage": "en-US"}, {"@type": "WebPage", "@id": "https://gmaa.ai/second-empty-chair.html#page", "url": "https://gmaa.ai/second-empty-chair.html", "name": "The Second Empty Chair | Who Governs AI Context?", "description": "Israel Heskiel explores why long AI sessions lose track of decisions and proposes a way to govern what an AI system keeps in its context window.", "inLanguage": "en-US", "isPartOf": {"@id": "https://gmaa.ai/#site"}, "image": "https://gmaa.ai/span.webp", "mainEntity": {"@id": "https://gmaa.ai/second-empty-chair.html#article"}}, {"@type": "Article", "@id": "https://gmaa.ai/second-empty-chair.html#article", "mainEntityOfPage": {"@id": "https://gmaa.ai/second-empty-chair.html#page"}, "headline": "The Second Empty Chair: Why Your AI's Context Window Is an Ungoverned System", "description": "Israel Heskiel explores why long AI sessions lose track of decisions and proposes a way to govern what an AI system keeps in its context window.", "image": "https://gmaa.ai/span.webp", "inLanguage": "en-US", "url": "https://gmaa.ai/second-empty-chair.html", "author": {"@type": "Person", "name": "Israel Heskiel"}, "datePublished": "2026-08-14", "dateModified": "2026-08-17"}]}</script>
+</head>
+<body class="crossroads cases doc second-empty-chair"><div class="top" style="--photo:url(/span.webp)"><header class="wrap"><a class="logo" href="/"><svg width="39" height="36" viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 31 13 5h8L8 31zm12 0L25 5h3l12 26h-8l-6-13-6 13z"/></svg>GMAA<span>.AI</span><span class="fullName">Governed Multi-Agent Architecture</span></a><button class="menu" aria-expanded="false">Menu</button><nav><a href="/how-it-works.html">How it works</a><a href="/applications.html">Use cases</a><a href="/thesis.html">Thesis</a><a href="/canon.html">The Canon</a><a href="/field-notes.html">Field notes</a><a class="btn" href="/#start">Get started</a></nav></header><div class="wrap mast"><small>Field notes</small><h1>The Second Empty Chair: Why Your AI's Context Window Is an Ungoverned System</h1></div></div>
+<main class="wrap reader"><div class="contents"><details open><summary>Contents</summary><div class="toc">
 <div class="sep">The argument</div>
 <a href="#boundary">The window is a boundary</a>
 <a href="#commits">Everything commits</a>
@@ -71,14 +31,9 @@ sup a{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#0F7A5A;text-de
 <div class="sep">Reference</div>
 <a href="#questions">Questions</a>
 <a href="#notes">Notes</a>
-</nav>
-</aside>
-<main class="art" style="padding-bottom:70px">
-<p class="eyebrow">Field note</p>
-<h1>The Second Empty Chair: Why Your AI's Context Window Is an Ungoverned System</h1>
-<p class="byline"><b>Israel Heskiel</b> &middot; August 14, 2026 &middot; gmaa.ai</p>
+</div></details></div><div class="prose"><div class="clarify"><strong>Why does an AI lose track of earlier decisions?</strong><p>One possible reason is that older instructions compete with newer ones. This essay proposes rules for deciding what stays in the context window. The <a href="/governed-context.html">design draft</a> explains how to test that idea.</p></div><p class="byline"><b>Israel Heskiel</b><br>Published <time datetime="2026-08-14">August 14, 2026</time> · Updated <time datetime="2026-08-17">August 17, 2026</time></p>
 <p class="aside-lede"><em>Session degradation in AI agents is not a capacity problem. It is an ungoverned commit process at the context boundary: everything commits, nothing is authorized, and no one answers for what is kept or dropped.</em></p>
-<p class="aside-lede" style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.06em;font-style:normal"><em style="font-style:normal">The first empty chair: <a href="/thesis.html">The Coherence Boundary</a>. &middot; After publishing: <a href="/sevenmodels.html">what seven models said</a>.</em></p>
+<p class="aside-lede"><em>The first empty chair: <a href="/thesis.html">The Coherence Boundary</a>. &middot; After publishing: <a href="/sevenmodels.html">what seven models said</a>.</em></p>
 
 <p>I don't build transformer models. I run Claude Code systems that use multiple agents and do real work, pipelines with dozens of subagents writing to shared state, and I kept hitting the same wall every operator hits: the session degrades. The first hour is sharp. By the third, the model contradicts decisions it made earlier, relitigates settled questions, and loses the thread it was hired to hold.</p>
 
@@ -173,13 +128,6 @@ sup a{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#0F7A5A;text-de
 <p id="fn2"><span class="fnum">2</span>Anthropic. "Effective Context Engineering for AI Agents." <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">anthropic.com/engineering</a>. Compaction documentation: <a href="https://platform.claude.com/docs/en/build-with-claude/compaction">platform.claude.com/docs</a> <a href="#r2" aria-label="Back to reference 2">&#8617;</a></p>
 <p id="fn3"><span class="fnum">3</span>Cim, Topcu, Das, Kandemir. "Parallel Context Compaction for Long-Horizon LLM Agent Serving." Pennsylvania State University. <a href="https://arxiv.org/abs/2605.23296">arxiv.org/abs/2605.23296</a>: summary volume is essentially invariant to input and prompt. The operator has no fine control, since prompt instructions are largely ignored. <a href="#r3" aria-label="Back to reference 3">&#8617;</a></p>
 <p>The GMAA specification (v1.6.1) is at <a href="/canon.html">the architecture</a>. The founding argument is <a href="/thesis.html">the thesis, The Coherence Boundary</a>. Licensed CC BY 4.0. Canonical: gmaa.ai. Cite by version.</p>
-</div>
-</main>
-</div>
+</div></div></main><footer><div class="wrap"><a class="logo" href="/"><svg width="39" height="36" viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 31 13 5h8L8 31zm12 0L25 5h3l12 26h-8l-6-13-6 13z"/></svg>GMAA<span>.AI</span></a><p>Governed Multi-Agent Architecture</p></div><div class="wrap siteLinks"><a href="/thesis.html">Thesis</a><a href="/canon.html">The Canon</a><a href="/how-it-works.html">How it works</a><a href="/applications.html">Use cases</a><a href="/field-notes.html">Field notes</a><a href="/field-evidence.html">Field evidence</a><a href="/engine-map.html">Engine map</a><a href="/operator-guide.html">Operator’s guide</a><a href="/versions.html">Versions</a></div></footer>
 
-  <footer style="border-top: 1px solid rgb(221, 227, 229); margin-top: 20px; padding: 24px 2px 48px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 11.5px; letter-spacing: 0.06em; color: rgb(126, 138, 144); text-transform: uppercase;">
-    GMAA &middot; Governed Multi-Agent Architecture &middot; <a class="footlink" href="/">gmaa.ai</a> &middot; <a class="footlink" href="/versions.html">Versions</a> &middot; <a class="footlink" href="/operator-guide.html">Operator&rsquo;s guide</a> &middot; cite by version &middot; Spec CC BY 4.0 &middot; Engine Apache-2.0 + Commons Clause
-  </footer></div></div>
-
-</body>
-</html>
+<script>const menu=document.querySelector('.menu');menu.onclick=()=>menu.setAttribute('aria-expanded',document.querySelector('header nav').classList.toggle('open'));if(matchMedia('(max-width:780px)').matches)document.querySelector('.contents details').open=false;</script></body></html>

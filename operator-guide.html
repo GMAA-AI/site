@@ -1,67 +1,26 @@
-<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Operator's Guide, GMAA</title><meta name="description" content="The manual for the human side of running a GMAA program: the ferry, the doorbell, shutdown handshakes, restarts, and what to do when a seat halts."><meta name="author" content="Israel Heskiel">
-<link rel="canonical" href="https://gmaa.ai/operator-guide.html"><meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta property="og:type" content="article"><meta property="og:site_name" content="GMAA, Governed Multi-Agent Architecture">
-<meta property="og:title" content="The GMAA Operator's Guide"><meta property="og:description" content="Running a GMAA program from the operator's chair."><meta property="og:url" content="https://gmaa.ai/operator-guide.html"><meta property="og:image" content="https://gmaa.ai/gmaa-card.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The GMAA Operator's Guide"><meta name="twitter:description" content="Running a GMAA program from the operator's chair."><meta name="twitter:image" content="https://gmaa.ai/gmaa-card.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "The GMAA Operator's Guide", "description": "The manual for the human side of running a GMAA program: the ferry, the doorbell, shutdown handshakes, restarts, and what to do when a seat halts.", "url": "https://gmaa.ai/operator-guide.html", "inLanguage": "en", "author": {"@type": "Person", "name": "Israel Heskiel", "@id": "https://gmaa.ai/#founder"}, "publisher": {"@type": "Organization", "name": "GMAA", "url": "https://gmaa.ai/", "@id": "https://gmaa.ai/#org"}, "license": "https://creativecommons.org/licenses/by/4.0/", "isPartOf": {"@type": "WebSite", "name": "GMAA", "url": "https://gmaa.ai/"}, "dateModified": "2026-08-11"}</script>
-<style>
-html,body{margin:0}
-@media print{table,tr,td,th{break-inside:avoid}@page{margin:1.2cm}}
-body{margin:0}
-a{color:inherit}
-::selection{background:#0F7A5A;color:#fff}
-.toc a{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.02em;color:#7E8A90;text-decoration:none;padding:5px 0 5px 12px;border-left:2px solid transparent;line-height:1.35;transition:color .15s,border-color .15s}
-.toc a:hover{color:#131A1F}
-.toc a.active{color:#0F7A5A;border-left-color:#0F7A5A}
-.art a{color:#C24A32;text-decoration:underline;text-underline-offset:2px}
-.art h2{font-family:'Source Serif 4',serif;font-weight:600;letter-spacing:-.012em;font-size:clamp(22px,2.3vw,29px);line-height:1.18;margin:50px 0 14px;padding-top:24px;border-top:1px solid #DDE3E5;scroll-margin-top:24px}
-.art h3{font-family:'Source Serif 4',serif;font-weight:600;font-size:19px;margin:30px 0 8px;color:#131A1F;scroll-margin-top:24px}
-.art h4{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7E8A90;margin:22px 0 6px}
-.art p,.art li{font-size:16.5px;line-height:1.72;color:#2C363C;max-width:72ch}
-.art li{margin:6px 0}
-.art strong{color:#131A1F;font-weight:600}
-.art em{font-style:italic}
-.art blockquote{border-left:3px solid #C24A32;margin:22px 0;padding:8px 0 8px 20px;color:#3F4B52;max-width:66ch}
-.art code{font-family:'IBM Plex Mono',monospace;font-size:.85em;background:#E9EDEF;padding:1px 6px;border-radius:4px;color:#131A1F}
-.art pre{background:#EEF1F2;border:1px solid #DDE3E5;border-radius:6px;padding:14px 16px;overflow-x:auto;font-family:'IBM Plex Mono',monospace;font-size:13px;line-height:1.5}
-.art pre code{background:none;padding:0}
-.art table{border-collapse:collapse;width:100%;margin:22px 0;font-size:14px;display:block;overflow-x:auto}
-.art th,.art td{border:1px solid #DDE3E5;padding:10px 13px;text-align:left;vertical-align:top;line-height:1.5}
-.art th{background:#EBEFF1;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:#3F4B52}
-.art hr{border:none;border-top:1px solid #DDE3E5;margin:34px 0}
-.callout{border:1px solid #DDE3E5;border-left:3px solid #B0701A;background:#fff;border-radius:0 8px 8px 0;padding:18px 22px;margin:24px 0}
-.callout p{margin:0;max-width:72ch}
-.footlink{color:#0F7A5A;text-decoration:none}.footlink:hover{text-decoration:underline}
-@media(max-width:960px){.gmaa-grid{grid-template-columns:1fr !important}.gmaa-toc{display:none !important}}
-
-.art h1{font-family:'Source Serif 4',serif;font-weight:700;letter-spacing:-.018em;line-height:1.08;font-size:clamp(30px,4.2vw,44px);margin:0 0 14px}
-.art table{width:100%;border-collapse:collapse;margin:18px 0;font-size:14px}
-.art th,.art td{text-align:left;padding:9px 12px;border-bottom:1px solid #E1E6E8;vertical-align:top}
-.art th{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#7E8A90;font-weight:500}
-.mono{font-family:'IBM Plex Mono',monospace;font-size:12.5px}
-.fill{font-family:'IBM Plex Mono',monospace;font-size:12px;color:#B0701A;background:#F6EAD6;border:1px solid #E7CFA6;border-radius:5px;padding:1px 7px}
-.banner{background:#E2F0EB;border:1px solid #BEDDD2;border-radius:12px;padding:22px 24px;margin:8px 0 26px}
-.banner .cur{font-family:'IBM Plex Mono',monospace;font-size:15px;color:#0F7A5A;font-weight:500}
-.verify{background:#fff;border:1px solid #E1E6E8;border-radius:10px;padding:18px 20px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;line-height:1.9;white-space:pre-wrap;overflow-x:auto}</style></head>
-<body><div style="background: rgb(244, 246, 247); color: rgb(19, 26, 31); font-family: &quot;Source Serif 4&quot;, Georgia, serif; min-height: 100vh;"><div style="width: min(1220px, 92vw); margin: 0px auto;">
-<header style="display: flex; flex-wrap: wrap; gap: 14px 20px; justify-content: space-between; align-items: center; padding: 22px 2px 20px; border-bottom: 1px solid rgb(221, 227, 229);">
-    <a href="/" style="display: flex; align-items: center; gap: 13px; text-decoration: none;">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="4" height="17" fill="#B0701A"></rect><rect x="11" y="4" width="4" height="17" fill="#B0701A"></rect><rect x="18" y="4" width="4" height="17" fill="#B0701A"></rect><rect x="4" y="24" width="18" height="4" fill="#0F7A5A"></rect></svg>
-      <span style="display: flex; flex-direction: column; line-height: 1.02;">
-        <span style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-weight: 700; font-size: 22px; color: rgb(19, 26, 31);">GMAA</span>
-        <span style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgb(126, 138, 144); margin-top: 3px;">Governed Multi-Agent Architecture</span>
-      </span>
-    </a>
-    <nav style="display:flex;flex-wrap:wrap;gap:7px 17px;font-family:&quot;IBM Plex Mono&quot;,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;align-items:center"><a href="/thesis.html" style="color:#3F4B52;text-decoration:none">Thesis</a><a href="/canon.html" style="color:#3F4B52;text-decoration:none">Architecture</a><a href="/how-it-works.html" style="color:#3F4B52;text-decoration:none">How it works</a><a href="/applications.html" style="color:#3F4B52;text-decoration:none">Use cases</a><a href="/field-notes.html" style="color:#3F4B52;text-decoration:none">Field notes</a> <a href="https://github.com/gmaa-ai/gmaa" style="color:#0F7A5A;text-decoration:none;border:1px solid #0F7A5A;border-radius:6px;padding:6px 12px;font-weight:500">Get the code</a></nav>
-  </header>
-<div class="gmaa-grid" style="display: grid; grid-template-columns: 236px 1fr; gap: clamp(32px, 4vw, 60px); padding: 44px 2px 0px;">
-<aside class="gmaa-toc" style="align-self: start; position: sticky; top: 26px; max-height: calc(-52px + 100vh); overflow-y: auto;">
-<div style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(126, 138, 144); margin: 0px 0px 12px;">Contents</div>
-<nav class="toc">
+<!doctype html><html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GMAA Operator’s Guide | Running a Multi-Agent Project</title>
+<meta name="description" content="Learn what a GMAA operator decides, how to pass work between agents, how to restart a session and what to do when a task stops.">
+<link rel="canonical" href="https://gmaa.ai/operator-guide.html">
+<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/span.webp" as="image" fetchpriority="high">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GMAA.AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="GMAA Operator’s Guide | Running a Multi-Agent Project">
+<meta property="og:description" content="Learn what a GMAA operator decides, how to pass work between agents, how to restart a session and what to do when a task stops.">
+<meta property="og:url" content="https://gmaa.ai/operator-guide.html">
+<meta property="og:image" content="https://gmaa.ai/span.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GMAA Operator’s Guide | Running a Multi-Agent Project">
+<meta name="twitter:description" content="Learn what a GMAA operator decides, how to pass work between agents, how to restart a session and what to do when a task stops.">
+<meta name="twitter:image" content="https://gmaa.ai/span.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://gmaa.ai/#site", "name": "GMAA.AI", "alternateName": "Governed Multi-Agent Architecture", "url": "https://gmaa.ai/", "inLanguage": "en-US"}, {"@type": "WebPage", "@id": "https://gmaa.ai/operator-guide.html#page", "url": "https://gmaa.ai/operator-guide.html", "name": "GMAA Operator’s Guide | Running a Multi-Agent Project", "description": "Learn what a GMAA operator decides, how to pass work between agents, how to restart a session and what to do when a task stops.", "inLanguage": "en-US", "isPartOf": {"@id": "https://gmaa.ai/#site"}, "image": "https://gmaa.ai/span.webp", "mainEntity": {"@id": "https://gmaa.ai/operator-guide.html#article"}}, {"@type": "TechArticle", "@id": "https://gmaa.ai/operator-guide.html#article", "mainEntityOfPage": {"@id": "https://gmaa.ai/operator-guide.html#page"}, "headline": "The Operator's Guide", "description": "Learn what a GMAA operator decides, how to pass work between agents, how to restart a session and what to do when a task stops.", "image": "https://gmaa.ai/span.webp", "inLanguage": "en-US", "url": "https://gmaa.ai/operator-guide.html"}]}</script>
+</head>
+<body class="crossroads cases doc operator-guide"><div class="top" style="--photo:url(/span.webp)"><header class="wrap"><a class="logo" href="/"><svg width="39" height="36" viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 31 13 5h8L8 31zm12 0L25 5h3l12 26h-8l-6-13-6 13z"/></svg>GMAA<span>.AI</span><span class="fullName">Governed Multi-Agent Architecture</span></a><button class="menu" aria-expanded="false">Menu</button><nav><a href="/how-it-works.html">How it works</a><a href="/applications.html">Use cases</a><a href="/thesis.html">Thesis</a><a href="/canon.html">The Canon</a><a href="/field-notes.html">Field notes</a><a class="btn" href="/#start">Get started</a></nav></header><div class="wrap mast"><small>Operations</small><h1 id="the-operators-guide-running-a-gmaa-program-from-the-operators-chair">The Operator's Guide</h1></div></div>
+<main class="wrap reader"><div class="contents"><details open><summary>Contents</summary><div class="toc">
 <a href="#1-what-you-are-and-are-not" class="active">1 · What you are and are not</a>
 <a href="#2-one-session-one-seat">2 · One session, one seat</a>
 <a href="#3-the-ferry-chat-seat-to-code-seat-and-back">3 · The ferry (chat seat to code seat and back)</a>
@@ -72,11 +31,8 @@ a{color:inherit}
 <a href="#8-claims-and-receipts">8 · Claims and receipts</a>
 <a href="#9-channels-in-one-breath">9 · Channels in one breath</a>
 <a href="#10-the-habits-that-keep-it-healthy">10 · The habits that keep it healthy</a>
-</nav></aside>
-<article class="art" style="min-width: 0px; padding-bottom: 70px;">
-<h1 id="the-operators-guide-running-a-gmaa-program-from-the-operators-chair">The Operator's Guide</h1>
-<p style="font-family:'Source Serif 4',serif;font-size:clamp(17px,1.9vw,20px);color:#3F4B52;font-weight:400;margin:2px 0 18px;max-width:66ch;line-height:1.45">Running a GMAA program from the operator's chair</p>
-<p><em>Companion to the GMAA engine. The engine's documents teach the agent seats. This page teaches the human. Canonical: <a href="https://gmaa.ai">gmaa.ai</a> · Engine: <a href="https://github.com/gmaa-ai/gmaa">github.com/gmaa-ai/gmaa</a> · Licensed CC BY 4.0, cite by version.</em></p>
+</div></details></div><div class="prose"><div class="clarify"><strong>Which decisions come to the operator?</strong><p>New spending, publishing, changes across areas of responsibility, and changes to core rules go to the operator. A <a href="/canon.html#s10">standing approval</a> can cover repeat work. The Architect decides how to implement it.</p></div><p>Running a GMAA program from the operator's chair</p>
+<p><em>Companion to the GMAA engine. The engine's documents teach the agent seats. This page teaches the human. Canonical: <a href="/">gmaa.ai</a> · Engine: <a href="https://github.com/gmaa-ai/gmaa">github.com/gmaa-ai/gmaa</a> · Licensed CC BY 4.0, cite by version.</em></p>
 <p>Everything here is the daily mechanics of being the operator: what to ferry, what to say, how to restart an agent, and what to do when a seat stops.</p>
 <h2 id="1-what-you-are-and-are-not">1 · What you are and are not</h2>
 <p>You are the apex. You make the WHAT decisions (what to build, what to approve, what ships), and you transport artifacts. You do not commit, do not write code, and do not resolve HOW questions. Your seats do that, and making them do it is what keeps the record honest. If a seat asks you a HOW question, send it back. If a seat makes a WHAT decision for you, overrule it on principle even if you agree with the content.</p>
@@ -116,9 +72,6 @@ a{color:inherit}
 <p>Inside a program, relays run on that program's own numbered sequence. Between programs, use a channel that spans projects, with its own sequence. Either way: files, versioned names, one drop point, one doorbell sentence, orchestrator routes. You carry. You don't route.</p>
 <h2 id="10-the-habits-that-keep-it-healthy">10 · The habits that keep it healthy</h2>
 <p>Batch your rulings (one decision pass beats a dribble of small ones). Keep seats in their lanes even when crossing would be faster today. Let the record grow only on incidents with receipts. Resist adding rules because something <em>might</em> go wrong. And when the machinery catches one of your own errors, let it stand in the record. The catches are the proof the system works.</p>
-<p>The GMAA Operator's Guide · gmaa.ai · CC BY 4.0, cite by version.</p>
-</article></div>
-<footer style="border-top: 1px solid rgb(221, 227, 229); margin-top: 20px; padding: 24px 2px 48px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 11.5px; letter-spacing: 0.06em; color: rgb(126, 138, 144); text-transform: uppercase;">
-    GMAA · Governed Multi-Agent Architecture · <a class="footlink" href="/">gmaa.ai</a> · <a class="footlink" href="/versions.html">Versions</a> · <a class="footlink" href="/versions.html#changelog">Changelog</a> · <a class="footlink" href="/operator-guide.html">Operator’s guide</a> · cite by version · Spec CC BY 4.0 · Engine Apache-2.0 + Commons Clause
-  </footer>
-</div></div></body></html>
+<p>The GMAA Operator's Guide · gmaa.ai · CC BY 4.0, cite by version.</p></div></main><footer><div class="wrap"><a class="logo" href="/"><svg width="39" height="36" viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 31 13 5h8L8 31zm12 0L25 5h3l12 26h-8l-6-13-6 13z"/></svg>GMAA<span>.AI</span></a><p>Governed Multi-Agent Architecture</p></div><div class="wrap siteLinks"><a href="/thesis.html">Thesis</a><a href="/canon.html">The Canon</a><a href="/how-it-works.html">How it works</a><a href="/applications.html">Use cases</a><a href="/field-notes.html">Field notes</a><a href="/field-evidence.html">Field evidence</a><a href="/engine-map.html">Engine map</a><a href="/operator-guide.html">Operator’s guide</a><a href="/versions.html">Versions</a></div></footer>
+
+<script>const menu=document.querySelector('.menu');menu.onclick=()=>menu.setAttribute('aria-expanded',document.querySelector('header nav').classList.toggle('open'));if(matchMedia('(max-width:780px)').matches)document.querySelector('.contents details').open=false;</script></body></html>

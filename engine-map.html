@@ -1,59 +1,26 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The GMAA Engine Map, v2.7.2</title>
-<meta name="description" content="Every file in the GMAA engine release, grouped into ten functional areas, each anchored to its canon section, with the execution wiring that shows what invokes what and when.">
-<meta name="author" content="Israel Heskiel">
+<!doctype html><html lang="en-US"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GMAA Engine Map | From Specification to Code</title>
+<meta name="description" content="Trace the GMAA Canon to the files, hooks and scripts that implement its rules. See how the engine handles agent identity, review and commits.">
 <link rel="canonical" href="https://gmaa.ai/engine-map.html">
-<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
-<meta property="og:type" content="article"><meta property="og:site_name" content="GMAA, Governed Multi-Agent Architecture">
-<meta property="og:title" content="The GMAA Engine Map, v2.7.2"><meta property="og:description" content="How the engine implements the specification: every file in the release, ten functional areas, each anchored to its canon section, with the execution wiring.">
-<meta property="og:url" content="https://gmaa.ai/engine-map.html"><meta property="og:image" content="https://gmaa.ai/gmaa-card.png">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="The GMAA Engine Map, v2.7.2"><meta name="twitter:description" content="How the engine implements the specification: every file, ten areas, the execution wiring."><meta name="twitter:image" content="https://gmaa.ai/gmaa-card.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:wght@400;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "@id": "https://gmaa.ai/engine-map.html#map", "name": "The GMAA Engine Map", "headline": "The GMAA Engine Map", "description": "How the GMAA engine implements the specification: every file in the release, grouped into ten functional areas, each anchored to its canon section, with the execution wiring.", "url": "https://gmaa.ai/engine-map.html", "inLanguage": "en", "version": "2.7.2", "datePublished": "2026-08-20", "dateModified": "2026-11-08", "author": {"@type": "Person", "name": "Israel Heskiel", "@id": "https://gmaa.ai/#founder"}, "publisher": {"@type": "Organization", "name": "GMAA", "url": "https://gmaa.ai/", "@id": "https://gmaa.ai/#org"}, "isPartOf": {"@type": "WebSite", "name": "GMAA", "url": "https://gmaa.ai/"}, "about": {"@type": "DefinedTerm", "name": "Governed Multi-Agent Architecture", "termCode": "GMAA"}, "keywords": "GMAA engine, engine map, set-level authorization, coherence boundary, single writer, standing probes, instantiation"}</script>
-<style>
-html,body{margin:0}
-@media print{table,tr,td,th{break-inside:avoid}@page{margin:1.2cm}}
-a{color:inherit}
-::selection{background:#0F7A5A;color:#fff}
-.toc a{display:block;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.02em;color:#7E8A90;text-decoration:none;padding:5px 0 5px 12px;border-left:2px solid transparent;line-height:1.35;transition:color .15s,border-color .15s}
-.toc a:hover{color:#131A1F}
-.toc a.active{color:#0F7A5A;border-left-color:#0F7A5A}
-.art a{color:#C24A32;text-decoration:underline;text-underline-offset:2px}
-.art h2{font-family:'Source Serif 4',serif;font-weight:600;letter-spacing:-.012em;font-size:clamp(22px,2.3vw,29px);line-height:1.18;margin:50px 0 14px;padding-top:24px;border-top:1px solid #DDE3E5;scroll-margin-top:24px}
-.art h3{font-family:'Source Serif 4',serif;font-weight:600;font-size:19px;margin:30px 0 8px;color:#131A1F;scroll-margin-top:24px}
-.art p,.art li{font-size:16.5px;line-height:1.72;color:#2C363C;max-width:72ch}
-.art li{margin:6px 0}
-.art strong{color:#131A1F;font-weight:600}
-.art em{font-style:italic}
-.art code{font-family:'IBM Plex Mono',monospace;font-size:.85em;background:#E9EDEF;padding:1px 6px;border-radius:4px;color:#131A1F}
-.art p code,.art li code{overflow-wrap:anywhere}
-.art table{border-collapse:collapse;width:100%;margin:22px 0;font-size:14px;display:block;overflow-x:auto}
-.art th,.art td{border:1px solid #DDE3E5;padding:10px 13px;text-align:left;vertical-align:top;line-height:1.5}
-.art th{background:#EBEFF1;font-family:'IBM Plex Mono',monospace;font-weight:500;font-size:12px;letter-spacing:.03em;text-transform:uppercase;color:#3F4B52}
-.art hr{border:none;border-top:1px solid #DDE3E5;margin:34px 0}
-.footlink{color:#0F7A5A;text-decoration:none}.footlink:hover{text-decoration:underline}
-@media(max-width:960px){.gmaa-grid{grid-template-columns:1fr !important}.gmaa-toc{display:none !important}}
-</style>
+<link rel="stylesheet" href="/style.css">
+<link rel="preload" href="/roads.webp" as="image" fetchpriority="high">
+<meta name="robots" content="max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="GMAA.AI">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="GMAA Engine Map | From Specification to Code">
+<meta property="og:description" content="Trace the GMAA Canon to the files, hooks and scripts that implement its rules. See how the engine handles agent identity, review and commits.">
+<meta property="og:url" content="https://gmaa.ai/engine-map.html">
+<meta property="og:image" content="https://gmaa.ai/roads.webp">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="GMAA Engine Map | From Specification to Code">
+<meta name="twitter:description" content="Trace the GMAA Canon to the files, hooks and scripts that implement its rules. See how the engine handles agent identity, review and commits.">
+<meta name="twitter:image" content="https://gmaa.ai/roads.webp">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://gmaa.ai/#site", "name": "GMAA.AI", "alternateName": "Governed Multi-Agent Architecture", "url": "https://gmaa.ai/", "inLanguage": "en-US"}, {"@type": "WebPage", "@id": "https://gmaa.ai/engine-map.html#page", "url": "https://gmaa.ai/engine-map.html", "name": "GMAA Engine Map | From Specification to Code", "description": "Trace the GMAA Canon to the files, hooks and scripts that implement its rules. See how the engine handles agent identity, review and commits.", "inLanguage": "en-US", "isPartOf": {"@id": "https://gmaa.ai/#site"}, "image": "https://gmaa.ai/roads.webp", "mainEntity": {"@id": "https://gmaa.ai/engine-map.html#article"}}, {"@type": "TechArticle", "@id": "https://gmaa.ai/engine-map.html#article", "mainEntityOfPage": {"@id": "https://gmaa.ai/engine-map.html#page"}, "headline": "The GMAA Engine Map", "description": "Trace the GMAA Canon to the files, hooks and scripts that implement its rules. See how the engine handles agent identity, review and commits.", "image": "https://gmaa.ai/roads.webp", "inLanguage": "en-US", "url": "https://gmaa.ai/engine-map.html"}]}</script>
 </head>
-<body><div style="background: rgb(244, 246, 247); color: rgb(19, 26, 31); font-family: &quot;Source Serif 4&quot;, Georgia, serif; min-height: 100vh;"><div style="width: min(1220px, 92vw); margin: 0px auto;">
-<header style="display: flex; flex-wrap: wrap; gap: 14px 20px; justify-content: space-between; align-items: center; padding: 22px 2px 20px; border-bottom: 1px solid rgb(221, 227, 229);">
-    <a href="/" style="display: flex; align-items: center; gap: 13px; text-decoration: none;">
-      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="4" height="17" fill="#B0701A"></rect><rect x="11" y="4" width="4" height="17" fill="#B0701A"></rect><rect x="18" y="4" width="4" height="17" fill="#B0701A"></rect><rect x="4" y="24" width="18" height="4" fill="#0F7A5A"></rect></svg>
-      <span style="display: flex; flex-direction: column; line-height: 1.02;">
-        <span style="font-family: &quot;Space Grotesk&quot;, sans-serif; font-weight: 700; font-size: 22px; color: rgb(19, 26, 31);">GMAA</span>
-        <span style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: rgb(126, 138, 144); margin-top: 3px;">Governed Multi-Agent Architecture</span>
-      </span>
-    </a>
-    <nav style="display:flex;flex-wrap:wrap;gap:7px 17px;font-family:&quot;IBM Plex Mono&quot;,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;align-items:center"><a href="/thesis.html" style="color:#3F4B52;text-decoration:none">Thesis</a><a href="/canon.html" style="color:#3F4B52;text-decoration:none">Architecture</a><a href="/how-it-works.html" style="color:#3F4B52;text-decoration:none">How it works</a><a href="/applications.html" style="color:#3F4B52;text-decoration:none">Use cases</a><a href="/field-notes.html" style="color:#3F4B52;text-decoration:none">Field notes</a> <a href="https://github.com/gmaa-ai/gmaa" style="color:#0F7A5A;text-decoration:none;border:1px solid #0F7A5A;border-radius:6px;padding:6px 12px;font-weight:500">Get the code</a></nav>
-  </header>
-<div class="gmaa-grid" style="display: grid; grid-template-columns: 300px 1fr; gap: clamp(32px, 4vw, 60px); padding: 44px 2px 0px;">
-    <aside class="gmaa-toc" style="align-self: start; position: sticky; top: 26px; max-height: calc(-52px + 100vh); overflow-y: auto;">
-      <div style="font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 10.5px; letter-spacing: 0.16em; text-transform: uppercase; color: rgb(126, 138, 144); margin: 0px 0px 12px;">Contents</div>
-      <nav class="toc">
+<body class="crossroads cases doc engine-map"><div class="top" style="--photo:url(/roads.webp)"><header class="wrap"><a class="logo" href="/"><svg width="39" height="36" viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 31 13 5h8L8 31zm12 0L25 5h3l12 26h-8l-6-13-6 13z"/></svg>GMAA<span>.AI</span><span class="fullName">Governed Multi-Agent Architecture</span></a><button class="menu" aria-expanded="false">Menu</button><nav><a href="/how-it-works.html">How it works</a><a href="/applications.html">Use cases</a><a href="/thesis.html">Thesis</a><a href="/canon.html">The Canon</a><a href="/field-notes.html">Field notes</a><a class="btn" href="/#start">Get started</a></nav></header><div class="wrap mast"><small>Architecture</small><h1>The GMAA Engine Map</h1></div></div>
+<main class="wrap reader"><div class="contents"><details open><summary>Contents</summary><div class="toc">
         <a href="#s1" data-t="s1" class="active">1 The specification layer, the law everything below implements</a>
         <a href="#s2" data-t="s2">2 Identity, seat lifecycle, and the restart loop</a>
         <a href="#s3" data-t="s3">3 The harness plane and single-writer enforcement</a>
@@ -66,12 +33,7 @@ a{color:inherit}
         <a href="#s10" data-t="s10">10 Release integrity and the release envelope</a>
         <a href="#s11" data-t="s11">Execution wiring, the whole engine as a timeline</a>
         <a href="#s12" data-t="s12">Coverage account</a>
-      </nav>
-    </aside>
-    <article class="art" style="min-width:0;padding-bottom:30px">
-      <div style="font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#7E8A90;margin:0 0 10px">Engine package v2.7.2 · canon pin v1.6.9</div>
-      <h1 style="font-family:'Source Serif 4',serif;font-weight:700;letter-spacing:-.015em;font-size:clamp(30px,4vw,44px);line-height:1.08;margin:0 0 14px">The GMAA Engine Map</h1>
-<p><strong>The engine's own map.</strong> From v2.7.2 the map ships inside the engine as <code>ENGINE-MAP.md</code>, checked against the zip both ways at the release gate. This page renders that file as written, so what you read here is what your download carries. Engine package v2.7.2 · canon pin v1.6.9 · cite by version. Verification fingerprints are on <a href="/versions.html">gmaa.ai/versions.html</a>.</p>
+      </div></details></div><div class="prose"><div class="clarify"><strong>Where does the engine enforce the rules?</strong><p>Each section below connects a rule in the <a href="/canon.html">Canon</a> to the files that implement it. Start with <a href="#s4">Section 4</a> to see how the engine checks pending changes together.</p></div><div>Engine package v2.7.2 · canon pin v1.6.9</div><p><strong>The engine's own map.</strong> From v2.7.2 the map ships inside the engine as <code>ENGINE-MAP.md</code>, checked against the zip both ways at the release gate. This page renders that file as written, so what you read here is what your download carries. Engine package v2.7.2 · canon pin v1.6.9 · cite by version. Verification fingerprints are on <a href="/versions.html">gmaa.ai/versions.html</a>.</p>
 <hr />
 <p><strong>What this is.</strong> The inventory of the engine, spec to code: ten areas, every file with its role, each anchored to the canon section it implements. It describes engine v2.7.2 at canon pin v1.6.9 (<code>GOVERNED_MULTI_AGENT_ARCHITECTURE_v1_6_9.md</code>); <code>PROVENANCE.tsv</code> carries each file's origin and hash. <strong>Read this before you look for anything; if a file is not listed here, it is not part of the engine.</strong></p>
 <p><strong>Core read.</strong> The files marked <strong>Core read, every seat</strong> are read end to end by every seat before its first act in the project; those marked <strong>Core read, by role</strong> are read whole by the seats <code>CLAUDE.md</code> names under its Core read section, which also gives the receipt line (<code>CORE-READ:</code>) each seat prints when the read is done.</p>
@@ -79,7 +41,7 @@ a{color:inherit}
 <hr />
 <h2 id="s1">1 The specification layer, the law everything below implements</h2>
 <p><strong>Canon anchor: the whole document.</strong></p>
-<table>
+<div class="scrollTable" tabindex="0"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -88,24 +50,24 @@ a{color:inherit}
 </thead>
 <tbody>
 <tr>
-<td><code>GOVERNED_MULTI_AGENT_ARCHITECTURE_v1_6_9.md</code></td>
-<td>The specification, carried at the package root so every adopter holds the exact law its engine version conforms to. CC BY 4.0, licensed separately from the engine. Nothing executes it; everything below is checked against it. earlier releases carried it in a canon directory; since v2.7 it is at the root. <strong>Core read, every seat.</strong></td>
+<td data-heading="File"><code>GOVERNED_MULTI_AGENT_ARCHITECTURE_v1_6_9.md</code></td>
+<td data-heading="Role">The specification, carried at the package root so every adopter holds the exact law its engine version conforms to. CC BY 4.0, licensed separately from the engine. Nothing executes it; everything below is checked against it. earlier releases carried it in a canon directory; since v2.7 it is at the root. <strong>Core read, every seat.</strong></td>
 </tr>
 <tr>
-<td><code>.claude/rules/engine/invariants.md</code></td>
-<td>The engine invariants as a harness rules file, loaded by the runtime into every session alongside the operating contract. <strong>Core read, every seat.</strong></td>
+<td data-heading="File"><code>.claude/rules/engine/invariants.md</code></td>
+<td data-heading="Role">The engine invariants as a harness rules file, loaded by the runtime into every session alongside the operating contract. <strong>Core read, every seat.</strong></td>
 </tr>
 <tr>
-<td><code>CLAUDE.md</code></td>
-<td>The condensed hot operating surface every session loads: cold-boot identity, the context lifecycle, the binding invariant shapes, seat topology, slot pointers, and the canon §7.5 line under the shipped probe's match. Package-authored; the origin's own is not shipped. <strong>Core read, every seat.</strong></td>
+<td data-heading="File"><code>CLAUDE.md</code></td>
+<td data-heading="Role">The condensed hot operating surface every session loads: cold-boot identity, the context lifecycle, the binding invariant shapes, seat topology, slot pointers, and the canon §7.5 line under the shipped probe's match. Package-authored; the origin's own is not shipped. <strong>Core read, every seat.</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The canon's own instantiation checklist (§12) is the adopter's entry point into it; area 9 carries the files that walk it.</p>
 <h2 id="s2">2 Identity, seat lifecycle, and the restart loop</h2>
 <p><strong>Canon anchors: §1.0 definitions, §1.1 seats and surfaces, §2 one session one seat, §7 the seat manifest and governed lifecycle (§7.1 Boot-0, §7.2 provisioning, §7.3 project-qualified identity, §7.4 liveness, §7.5 the line every seat carries). Contract: <code>contracts/LAUNCH-CONTRACT.md</code>.</strong></p>
 <p>The design law of this area: identity comes from location, is derived on both sides of the spawn boundary, and the two derivations must agree or the seat halts. New at v2.7 against v2.6: the seat ends itself and is relaunched by a loop its tmux session runs, with hooks at session start, prompt, compaction and stop that record and enforce the boundary; the operator's stop verb is the only thing that breaks the loop.</p>
-<table>
+<div class="scrollTable" tabindex="0"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -114,129 +76,129 @@ a{color:inherit}
 </thead>
 <tbody>
 <tr>
-<td><code>_boot/BOOTSTRAP.md</code></td>
-<td>The stamp: lane, project, session name, branch, fixed at provisioning. Read at boot by the launcher and the resolver; never asserted at runtime. Ships as the fill skeleton. <strong>Core read, every seat.</strong></td>
+<td data-heading="File"><code>_boot/BOOTSTRAP.md</code></td>
+<td data-heading="What it is and what runs it">The stamp: lane, project, session name, branch, fixed at provisioning. Read at boot by the launcher and the resolver; never asserted at runtime. Ships as the fill skeleton. <strong>Core read, every seat.</strong></td>
 </tr>
 <tr>
-<td><code>_boot/CHARTER-foundation.md</code></td>
-<td>The shipped foundation charter, opening on the canon §7.5 line, read at Boot-0. The adopter authors its other charters from this shape before those seats exist. <strong>Core read, every seat.</strong></td>
+<td data-heading="File"><code>_boot/CHARTER-foundation.md</code></td>
+<td data-heading="What it is and what runs it">The shipped foundation charter, opening on the canon §7.5 line, read at Boot-0. The adopter authors its other charters from this shape before those seats exist. <strong>Core read, every seat.</strong></td>
 </tr>
 <tr>
-<td><code>contracts/LAUNCH-CONTRACT.md</code></td>
-<td>The seat contract: where seats live, how they launch, who they are, how their worktrees end. <strong>Core read, by role.</strong></td>
+<td data-heading="File"><code>contracts/LAUNCH-CONTRACT.md</code></td>
+<td data-heading="What it is and what runs it">The seat contract: where seats live, how they launch, who they are, how their worktrees end. <strong>Core read, by role.</strong></td>
 </tr>
 <tr>
-<td><code>_orchestration/lane-provisioning.md</code></td>
-<td>The lane provisioning manifest: spine-owned, integrator-written; each lane's seat resolves identity from its worktree at cold boot.</td>
+<td data-heading="File"><code>_orchestration/lane-provisioning.md</code></td>
+<td data-heading="What it is and what runs it">The lane provisioning manifest: spine-owned, integrator-written; each lane's seat resolves identity from its worktree at cold boot.</td>
 </tr>
 <tr>
-<td><code>_index/lane-dormancy.tsv</code></td>
-<td>Lanes named dormant: the roster entry and territory persist, no sync runs. Ships with its header and the engine's rows.</td>
+<td data-heading="File"><code>_index/lane-dormancy.tsv</code></td>
+<td data-heading="What it is and what runs it">Lanes named dormant: the roster entry and territory persist, no sync runs. Ships with its header and the engine's rows.</td>
 </tr>
 <tr>
-<td><code>docs/SEATS_skeleton.yaml</code></td>
-<td>The shape of <code>seats.yaml</code>, the adopter's seat roster (one <code>seats:</code> key), copied to the root at genesis. The roster itself is not shipped; it is read at genesis by the boot check, the assembler, the build-class probe and the surface-conformance probe. It declares no spine paths (see area 3).</td>
+<td data-heading="File"><code>docs/SEATS_skeleton.yaml</code></td>
+<td data-heading="What it is and what runs it">The shape of <code>seats.yaml</code>, the adopter's seat roster (one <code>seats:</code> key), copied to the root at genesis. The roster itself is not shipped; it is read at genesis by the boot check, the assembler, the build-class probe and the surface-conformance probe. It declares no spine paths (see area 3).</td>
 </tr>
 <tr>
-<td><code>launch-orc.sh</code></td>
-<td>The fleet seat launcher, one copy at the root: resolves the lane from the stamp, refuses double-launch on the exact qualified session name, creates the named tmux session running the seat loop, prints an observed-facts receipt.</td>
+<td data-heading="File"><code>launch-orc.sh</code></td>
+<td data-heading="What it is and what runs it">The fleet seat launcher, one copy at the root: resolves the lane from the stamp, refuses double-launch on the exact qualified session name, creates the named tmux session running the seat loop, prints an observed-facts receipt.</td>
 </tr>
 <tr>
-<td><code>scripts/launch-orc.sh</code></td>
-<td>The same launcher bytes under <code>scripts/</code>, the copy the loop and the probes name; the root copy is the one the adopter deposits in each worktree.</td>
+<td data-heading="File"><code>scripts/launch-orc.sh</code></td>
+<td data-heading="What it is and what runs it">The same launcher bytes under <code>scripts/</code>, the copy the loop and the probes name; the root copy is the one the adopter deposits in each worktree.</td>
 </tr>
 <tr>
-<td><code>scripts/seat-loop.sh</code></td>
-<td>The relaunch loop the seat's tmux session runs: launches the session, waits for its self-exit, relaunches on restart, stops on shutdown.</td>
+<td data-heading="File"><code>scripts/seat-loop.sh</code></td>
+<td data-heading="What it is and what runs it">The relaunch loop the seat's tmux session runs: launches the session, waits for its self-exit, relaunches on restart, stops on shutdown.</td>
 </tr>
 <tr>
-<td><code>scripts/seat-exit.sh</code></td>
-<td>A seat ends itself, restart or shutdown: run by the seat as its last act, it validates and writes the intent and sends no keystroke; the stop hook then sends the exit, and the loop relaunches or ends.</td>
+<td data-heading="File"><code>scripts/seat-exit.sh</code></td>
+<td data-heading="What it is and what runs it">A seat ends itself, restart or shutdown: run by the seat as its last act, it validates and writes the intent and sends no keystroke; the stop hook then sends the exit, and the loop relaunches or ends.</td>
 </tr>
 <tr>
-<td><code>scripts/seat-exit-cue.sh</code></td>
-<td>The prompt hook that turns the operator's word into the seat-exit verb cue.</td>
+<td data-heading="File"><code>scripts/seat-exit-cue.sh</code></td>
+<td data-heading="What it is and what runs it">The prompt hook that turns the operator's word into the seat-exit verb cue.</td>
 </tr>
 <tr>
-<td><code>scripts/seat-b6-stop.sh</code></td>
-<td>The stop hook, three duties in order keyed by the session: the token log line, the exit on a fresh intent from <code>scripts/seat-exit.sh</code>, and the context threshold latch; the every-stop guard (owed inbox, named waits) runs inside them, and the audit seal and the hub read are called from within.</td>
+<td data-heading="File"><code>scripts/seat-b6-stop.sh</code></td>
+<td data-heading="What it is and what runs it">The stop hook, three duties in order keyed by the session: the token log line, the exit on a fresh intent from <code>scripts/seat-exit.sh</code>, and the context threshold latch; the every-stop guard (owed inbox, named waits) runs inside them, and the audit seal and the hub read are called from within.</td>
 </tr>
 <tr>
-<td><code>scripts/seat-precompact.sh</code></td>
-<td>The pre-compaction hook (auto matcher): the boundary record before context is compacted.</td>
+<td data-heading="File"><code>scripts/seat-precompact.sh</code></td>
+<td data-heading="What it is and what runs it">The pre-compaction hook (auto matcher): the boundary record before context is compacted.</td>
 </tr>
 <tr>
-<td><code>scripts/seat-boot-record.sh</code></td>
-<td>The session-start hook: records the boot and checks for a handoff.</td>
+<td data-heading="File"><code>scripts/seat-boot-record.sh</code></td>
+<td data-heading="What it is and what runs it">The session-start hook: records the boot and checks for a handoff.</td>
 </tr>
 <tr>
-<td><code>scripts/seat-boot-assess.sh</code></td>
-<td>The successor's boot-time assess step over the handoff it inherits; <code>--execute</code> acts on it.</td>
+<td data-heading="File"><code>scripts/seat-boot-assess.sh</code></td>
+<td data-heading="What it is and what runs it">The successor's boot-time assess step over the handoff it inherits; <code>--execute</code> acts on it.</td>
 </tr>
 <tr>
-<td><code>scripts/seat-host-guard.sh</code></td>
-<td>The one "is this session the seat?" predicate, classify or record; what keeps a subagent or a stray shell from acting as the seat.</td>
+<td data-heading="File"><code>scripts/seat-host-guard.sh</code></td>
+<td data-heading="What it is and what runs it">The one "is this session the seat?" predicate, classify or record; what keeps a subagent or a stray shell from acting as the seat.</td>
 </tr>
 <tr>
-<td><code>scripts/seat-stop.sh</code></td>
-<td>The operator's tool: shut a seat down and do not restart it; the one break in the loop.</td>
+<td data-heading="File"><code>scripts/seat-stop.sh</code></td>
+<td data-heading="What it is and what runs it">The operator's tool: shut a seat down and do not restart it; the one break in the loop.</td>
 </tr>
 <tr>
-<td><code>scripts/statusline-context.sh</code></td>
-<td>The runtime status line command: context fields from the record, never a zero for a null.</td>
+<td data-heading="File"><code>scripts/statusline-context.sh</code></td>
+<td data-heading="What it is and what runs it">The runtime status line command: context fields from the record, never a zero for a null.</td>
 </tr>
 <tr>
-<td><code>scripts/observed-mode.sh</code></td>
-<td>The prompt hook that writes the observed-mode boot receipt.</td>
+<td data-heading="File"><code>scripts/observed-mode.sh</code></td>
+<td data-heading="What it is and what runs it">The prompt hook that writes the observed-mode boot receipt.</td>
 </tr>
 <tr>
-<td><code>scripts/backgrounded-sessions.sh</code></td>
-<td>The successor's reading list over backgrounded sessions at boot.</td>
+<td data-heading="File"><code>scripts/backgrounded-sessions.sh</code></td>
+<td data-heading="What it is and what runs it">The successor's reading list over backgrounded sessions at boot.</td>
 </tr>
 <tr>
-<td><code>scripts/resolve-lane.sh</code></td>
-<td>The shared identity resolver: lane equals worktree folder name, cross-checked against the stamp, halt on mismatch. Consumed by boot-check, the hooks, the doorbell, the reaper, the keys.</td>
+<td data-heading="File"><code>scripts/resolve-lane.sh</code></td>
+<td data-heading="What it is and what runs it">The shared identity resolver: lane equals worktree folder name, cross-checked against the stamp, halt on mismatch. Consumed by boot-check, the hooks, the doorbell, the reaper, the keys.</td>
 </tr>
 <tr>
-<td><code>scripts/resolve-project.sh</code></td>
-<td>The §7.3 project-token resolver: reads the stamped project field, composes <code>{project}-{lane}</code> for the tmux namespace, never guesses.</td>
+<td data-heading="File"><code>scripts/resolve-project.sh</code></td>
+<td data-heading="What it is and what runs it">The §7.3 project-token resolver: reads the stamped project field, composes <code>{project}-{lane}</code> for the tmux namespace, never guesses.</td>
 </tr>
 <tr>
-<td><code>scripts/lane-surface.sh</code></td>
-<td>The one indirection point for which branch a lane is on and which surface it reads; sourced by the inbox readers, the doorbell and the stop hook.</td>
+<td data-heading="File"><code>scripts/lane-surface.sh</code></td>
+<td data-heading="What it is and what runs it">The one indirection point for which branch a lane is on and which surface it reads; sourced by the inbox readers, the doorbell and the stop hook.</td>
 </tr>
 <tr>
-<td><code>scripts/spine-ref.sh</code></td>
-<td>The one spine-ref resolver: which ref is the spine for this checkout, read through the lane resolver.</td>
+<td data-heading="File"><code>scripts/spine-ref.sh</code></td>
+<td data-heading="What it is and what runs it">The one spine-ref resolver: which ref is the spine for this checkout, read through the lane resolver.</td>
 </tr>
 <tr>
-<td><code>scripts/boot-check.sh</code></td>
-<td>The boot-discipline presence and live-currency gate, one script for all lanes, fired from the session-start hook so presence is harness-enforced.</td>
+<td data-heading="File"><code>scripts/boot-check.sh</code></td>
+<td data-heading="What it is and what runs it">The boot-discipline presence and live-currency gate, one script for all lanes, fired from the session-start hook so presence is harness-enforced.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_seat_restart_poles.sh</code></td>
-<td>Red and green poles over the whole restart set above: launcher, loop, exit, stop, hooks, status line.</td>
+<td data-heading="File"><code>probes/governance/probe_seat_restart_poles.sh</code></td>
+<td data-heading="What it is and what runs it">Red and green poles over the whole restart set above: launcher, loop, exit, stop, hooks, status line.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_seat_line_75_v1.sh</code></td>
-<td>The seat-line presence probe: the canon §7.5 line in the stamp, the contract and every seat surface.</td>
+<td data-heading="File"><code>probes/governance/probe_seat_line_75_v1.sh</code></td>
+<td data-heading="What it is and what runs it">The seat-line presence probe: the canon §7.5 line in the stamp, the contract and every seat surface.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_seat_defs_v1.sh</code></td>
-<td>The agent-definition probe for canon §1.3: every shipped definition leads with loadable frontmatter and the subagent boundary.</td>
+<td data-heading="File"><code>probes/governance/probe_seat_defs_v1.sh</code></td>
+<td data-heading="What it is and what runs it">The agent-definition probe for canon §1.3: every shipped definition leads with loadable frontmatter and the subagent boundary.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_window_plan_boot.sh</code></td>
-<td>Red and green poles for the boot rows of the window plan: observed mode, the boot record, the exit cue.</td>
+<td data-heading="File"><code>probes/governance/probe_window_plan_boot.sh</code></td>
+<td data-heading="What it is and what runs it">Red and green poles for the boot rows of the window plan: observed mode, the boot record, the exit cue.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_window_plan_row7.sh</code></td>
-<td>Window plan row 7: identity comes from location only; the resolver keeps no branch-to-lane map and reads no manifest, the launcher keeps no folder-to-lane map, the hub read filters on the stamped project.</td>
+<td data-heading="File"><code>probes/governance/probe_window_plan_row7.sh</code></td>
+<td data-heading="What it is and what runs it">Window plan row 7: identity comes from location only; the resolver keeps no branch-to-lane map and reads no manifest, the launcher keeps no folder-to-lane map, the hub read filters on the stamped project.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>The agent-definition roster (<code>.claude/agents/</code>), canon §1.0 "agent definition" and §1.3 subagent classes.</strong> Three definitions ship at v2.7 (v2.6 shipped seven; the four dropped were origin-specific workers, out by the origin's own ship set):</p>
-<table>
+<div class="scrollTable" tabindex="0"><table>
 <thead>
 <tr>
 <th>Definition</th>
@@ -245,23 +207,23 @@ a{color:inherit}
 </thead>
 <tbody>
 <tr>
-<td><code>.claude/agents/orc.md</code></td>
-<td>The role-neutral orchestrator seat definition; the folder it launches in resolves whether it is foundation (spine write allowed) or a module lane (denied). The one definition that is a seat, not a subagent.</td>
+<td data-heading="Definition"><code>.claude/agents/orc.md</code></td>
+<td data-heading="Class and boundary">The role-neutral orchestrator seat definition; the folder it launches in resolves whether it is foundation (spine write allowed) or a module lane (denied). The one definition that is a seat, not a subagent.</td>
 </tr>
 <tr>
-<td><code>.claude/agents/architect.md</code></td>
-<td>The optional code-resident architect seat: reads everything at HEAD read-only, rules HOW-class, writes exactly one territory on its own branch, never commits to the spine, never executes mechanisms.</td>
+<td data-heading="Definition"><code>.claude/agents/architect.md</code></td>
+<td data-heading="Class and boundary">The optional code-resident architect seat: reads everything at HEAD read-only, rules HOW-class, writes exactly one territory on its own branch, never commits to the spine, never executes mechanisms.</td>
 </tr>
 <tr>
-<td><code>.claude/agents/general-purpose.md</code></td>
-<td>Bounded fan-out worker for foundation: authoring-only by default, never commits, halts loud on ambiguity.</td>
+<td data-heading="Definition"><code>.claude/agents/general-purpose.md</code></td>
+<td data-heading="Class and boundary">Bounded fan-out worker for foundation: authoring-only by default, never commits, halts loud on ambiguity.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="s3">3 The harness plane and single-writer enforcement</h2>
 <p><strong>Canon anchors: §1.1 single-writer invariant, §1.2 the two-plane authorization model, §1.3 subagents, §6 transport identity (seat keys), §8 permission architecture. Contract: <code>contracts/MECH-WRITE.md</code>.</strong></p>
 <p>This area answers one question mechanically: can anyone but foundation land bytes on the spine, and can any session do what its seat may not? The answer is layered: a harness hook denies before the model acts, a commit hook denies at the commit, a push hook denies at the push, and a key per seat signs what passes. The server-side twin of the push hook is held, not shipped: the contracts name it as a check an adopter supplies on a forge the seats do not administer, and no shipped file listens on a workstation.</p>
-<table>
+<div class="scrollTable" tabindex="0"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -270,111 +232,111 @@ a{color:inherit}
 </thead>
 <tbody>
 <tr>
-<td><code>.claude/settings.json</code></td>
-<td>The harness plane itself, §8 in file form: 48 allow, 1 ask, 10 deny rules, and the hook wirings that make the runtime enforce the engine: session start (boot-check, boot record, subagent ledger), prompt (observed mode, exit cue), pre-compaction, pre-tool-use on Bash (greenlight, background deny, subagent commit deny) and on every tool (subagent cap), stop and session end (creed scan, the stop hook), subagent start and stop (the ledger), and the status line. Every hook fails closed. Vendor-neutral at the pin: no cloud-CLI rule remains.</td>
+<td data-heading="File"><code>.claude/settings.json</code></td>
+<td data-heading="What it is and what runs it">The harness plane itself, §8 in file form: 48 allow, 1 ask, 10 deny rules, and the hook wirings that make the runtime enforce the engine: session start (boot-check, boot record, subagent ledger), prompt (observed mode, exit cue), pre-compaction, pre-tool-use on Bash (greenlight, background deny, subagent commit deny) and on every tool (subagent cap), stop and session end (creed scan, the stop hook), subagent start and stop (the ledger), and the status line. Every hook fails closed. Vendor-neutral at the pin: no cloud-CLI rule remains.</td>
 </tr>
 <tr>
-<td><code>contracts/MECH-WRITE.md</code></td>
-<td>Who may write where, and how a write reaches the trunk: the write law the hooks below enforce. <strong>Core read, by role.</strong></td>
+<td data-heading="File"><code>contracts/MECH-WRITE.md</code></td>
+<td data-heading="What it is and what runs it">Who may write where, and how a write reaches the trunk: the write law the hooks below enforce. <strong>Core read, by role.</strong></td>
 </tr>
 <tr>
-<td><code>scripts/greenlight-policy.sh</code></td>
-<td>The pre-tool-use policy hook on every Bash call: auto-approves a call whose every segment is provably in policy, otherwise stays silent so the call falls through to the static allow, ask and deny lists; it emits a deny itself for one narrow class, the hook-bypass tokens. The adopter's own deny classes are the rows of the table below.</td>
+<td data-heading="File"><code>scripts/greenlight-policy.sh</code></td>
+<td data-heading="What it is and what runs it">The pre-tool-use policy hook on every Bash call: auto-approves a call whose every segment is provably in policy, otherwise stays silent so the call falls through to the static allow, ask and deny lists; it emits a deny itself for one narrow class, the hook-bypass tokens. The adopter's own deny classes are the rows of the table below.</td>
 </tr>
 <tr>
-<td><code>_index/greenlight-deny-classes.tsv</code></td>
-<td>The adopter-declared deny classes the greenlight reads. Ships empty by design: an adopter's own cloud or tool denies are its rows.</td>
+<td data-heading="File"><code>_index/greenlight-deny-classes.tsv</code></td>
+<td data-heading="What it is and what runs it">The adopter-declared deny classes the greenlight reads. Ships empty by design: an adopter's own cloud or tool denies are its rows.</td>
 </tr>
 <tr>
-<td><code>scripts/seat-bg-deny.sh</code></td>
-<td>The pre-tool-use hook that denies backgrounded shells from a seat.</td>
+<td data-heading="File"><code>scripts/seat-bg-deny.sh</code></td>
+<td data-heading="What it is and what runs it">The pre-tool-use hook that denies backgrounded shells from a seat.</td>
 </tr>
 <tr>
-<td><code>scripts/subagent-commit-deny.sh</code></td>
-<td>The pre-tool-use hook: a subagent never commits or pushes (canon §1.3).</td>
+<td data-heading="File"><code>scripts/subagent-commit-deny.sh</code></td>
+<td data-heading="What it is and what runs it">The pre-tool-use hook: a subagent never commits or pushes (canon §1.3).</td>
 </tr>
 <tr>
-<td><code>scripts/subagent-cap.sh</code></td>
-<td>The pre-tool-use hook on every tool: the per-subagent wall-clock cap.</td>
+<td data-heading="File"><code>scripts/subagent-cap.sh</code></td>
+<td data-heading="What it is and what runs it">The pre-tool-use hook on every tool: the per-subagent wall-clock cap.</td>
 </tr>
 <tr>
-<td><code>scripts/subagent-ledger.sh</code></td>
-<td>The live-subagent ledger, written at session start and at every subagent start and stop; what the cap and the host guard read.</td>
+<td data-heading="File"><code>scripts/subagent-ledger.sh</code></td>
+<td data-heading="What it is and what runs it">The live-subagent ledger, written at session start and at every subagent start and stop; what the cap and the host guard read.</td>
 </tr>
 <tr>
-<td><code>scripts/subagent-lib.sh</code></td>
-<td>Sourced, never run: the one shared definition of a subagent's bound.</td>
+<td data-heading="File"><code>scripts/subagent-lib.sh</code></td>
+<td data-heading="What it is and what runs it">Sourced, never run: the one shared definition of a subagent's bound.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_subagent_commit_deny_v1.sh</code></td>
-<td>Two halves, one verdict: the deny hook's poles (a subagent's commit and push deny in every wrapped form, the hub's commit passes, garbled input fails closed), and no agent-team primitive enabled.</td>
+<td data-heading="File"><code>probes/governance/probe_subagent_commit_deny_v1.sh</code></td>
+<td data-heading="What it is and what runs it">Two halves, one verdict: the deny hook's poles (a subagent's commit and push deny in every wrapped form, the hub's commit passes, garbled input fails closed), and no agent-team primitive enabled.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_completeness_v1.sh</code></td>
-<td>The default-mode allow-list completeness probe: every class the engine's enforcers must cover is covered.</td>
+<td data-heading="File"><code>probes/governance/probe_completeness_v1.sh</code></td>
+<td data-heading="What it is and what runs it">The default-mode allow-list completeness probe: every class the engine's enforcers must cover is covered.</td>
 </tr>
 <tr>
-<td><code>_index/completeness-classes.tsv</code></td>
-<td>The classes and wrappers that probe checks against; <code>scope</code> names the engine rows and the adopter's own.</td>
+<td data-heading="File"><code>_index/completeness-classes.tsv</code></td>
+<td data-heading="What it is and what runs it">The classes and wrappers that probe checks against; <code>scope</code> names the engine rows and the adopter's own.</td>
 </tr>
 <tr>
-<td><code>agents/pre-commit-hook.sh</code></td>
-<td>The hard gate, canonical source for <code>.git/hooks/pre-commit</code>: resolves the committing lane, reads the declared spine paths, blocks a module or executor commit touching any of them, and carries the set-coverage check on foundation's own authored-spine commits.</td>
+<td data-heading="File"><code>agents/pre-commit-hook.sh</code></td>
+<td data-heading="What it is and what runs it">The hard gate, canonical source for <code>.git/hooks/pre-commit</code>: resolves the committing lane, reads the declared spine paths, blocks a module or executor commit touching any of them, and carries the set-coverage check on foundation's own authored-spine commits.</td>
 </tr>
 <tr>
-<td><code>agents/commit-msg-hook.sh</code></td>
-<td>The commit-time gate on the message: the creed scan over the staged change and its message.</td>
+<td data-heading="File"><code>agents/commit-msg-hook.sh</code></td>
+<td data-heading="What it is and what runs it">The commit-time gate on the message: the creed scan over the staged change and its message.</td>
 </tr>
 <tr>
-<td><code>agents/pre-merge-commit-hook.sh</code></td>
-<td>The forced-merge-path guard: a merge commit reaches the spine only through the reaper.</td>
+<td data-heading="File"><code>agents/pre-merge-commit-hook.sh</code></td>
+<td data-heading="What it is and what runs it">The forced-merge-path guard: a merge commit reaches the spine only through the reaper.</td>
 </tr>
 <tr>
-<td><code>agents/pre-push-hook.sh</code></td>
-<td>The push boundary: every commit a push carries is signed by the key of the seat that made it.</td>
+<td data-heading="File"><code>agents/pre-push-hook.sh</code></td>
+<td data-heading="What it is and what runs it">The push boundary: every commit a push carries is signed by the key of the seat that made it.</td>
 </tr>
 <tr>
-<td><code>scripts/install_pre_commit_hook.sh</code></td>
-<td>Installs the four git-side hooks above into <code>.git/hooks/</code>; its presence is what boot and audit verify.</td>
+<td data-heading="File"><code>scripts/install_pre_commit_hook.sh</code></td>
+<td data-heading="What it is and what runs it">Installs the four git-side hooks above into <code>.git/hooks/</code>; its presence is what boot and audit verify.</td>
 </tr>
 <tr>
-<td><code>scripts/declared-spine-paths.sh</code></td>
-<td>The spine-path emitter: one protected path per line from its own hand-kept list plus the handoff row of <code>_index/engine-paths.tsv</code>; the pre-commit hook and the assembler keep their own base arrays and append this emitter's output. An adopter that needs a spine path of its own edits these engine rows (not a slot at v2.7).</td>
+<td data-heading="File"><code>scripts/declared-spine-paths.sh</code></td>
+<td data-heading="What it is and what runs it">The spine-path emitter: one protected path per line from its own hand-kept list plus the handoff row of <code>_index/engine-paths.tsv</code>; the pre-commit hook and the assembler keep their own base arrays and append this emitter's output. An adopter that needs a spine path of its own edits these engine rows (not a slot at v2.7).</td>
 </tr>
 <tr>
-<td><code>probes/set-gate/probe_census_parity.sh</code></td>
-<td>Drives every registered enforcer's membership test against the one census, both forms, fail-closed on an undriveable enforcer.</td>
+<td data-heading="File"><code>probes/set-gate/probe_census_parity.sh</code></td>
+<td data-heading="What it is and what runs it">Drives every registered enforcer's membership test against the one census, both forms, fail-closed on an undriveable enforcer.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_single_writer_manifest.sh</code></td>
-<td>The single-writer invariant as a probe over the manifest: one writer per spine path.</td>
+<td data-heading="File"><code>probes/governance/probe_single_writer_manifest.sh</code></td>
+<td data-heading="What it is and what runs it">The single-writer invariant as a probe over the manifest: one writer per spine path.</td>
 </tr>
 <tr>
-<td><code>scripts/governance-probes-spine.sh</code></td>
-<td>Runs the spine's governance probe bytes at a boundary, so a lane cannot probe itself with its own copy.</td>
+<td data-heading="File"><code>scripts/governance-probes-spine.sh</code></td>
+<td data-heading="What it is and what runs it">Runs the spine's governance probe bytes at a boundary, so a lane cannot probe itself with its own copy.</td>
 </tr>
 <tr>
-<td><code>scripts/seat-keys.sh</code></td>
-<td>Seat signing keys (canon §6): registry to allowed signers, commit and relay verification, the registry probe; also the lane-sync candidate verb (<code>adopt-candidate</code>), which judges a trunk-cut sync candidate by its parents and tree (a conflict resolved under <code>_boot/</code> admitted, an unresolved <code>_boot/</code> entry or a conflict outside <code>_boot/</code> refused by name) before the lane signs it.</td>
+<td data-heading="File"><code>scripts/seat-keys.sh</code></td>
+<td data-heading="What it is and what runs it">Seat signing keys (canon §6): registry to allowed signers, commit and relay verification, the registry probe; also the lane-sync candidate verb (<code>adopt-candidate</code>), which judges a trunk-cut sync candidate by its parents and tree (a conflict resolved under <code>_boot/</code> admitted, an unresolved <code>_boot/</code> entry or a conflict outside <code>_boot/</code> refused by name) before the lane signs it.</td>
 </tr>
 <tr>
-<td><code>scripts/secret-scan.sh</code></td>
-<td>The commit-time credential scan over the added lines of the staged change.</td>
+<td data-heading="File"><code>scripts/secret-scan.sh</code></td>
+<td data-heading="What it is and what runs it">The commit-time credential scan over the added lines of the staged change.</td>
 </tr>
 <tr>
-<td><code>scripts/surfaces-token.sh</code></td>
-<td>The single <code>surfaces:</code> authorization-input predicate, read by the ledger and the gates.</td>
+<td data-heading="File"><code>scripts/surfaces-token.sh</code></td>
+<td data-heading="What it is and what runs it">The single <code>surfaces:</code> authorization-input predicate, read by the ledger and the gates.</td>
 </tr>
 <tr>
-<td><code>contracts/THREAT-MODEL.md</code></td>
-<td>The threat model of the v2.7 governance package: what each layer above is for, and what it does not claim.</td>
+<td data-heading="File"><code>contracts/THREAT-MODEL.md</code></td>
+<td data-heading="What it is and what runs it">The threat model of the v2.7 governance package: what each layer above is for, and what it does not claim.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="s4">4 Set-level authorization, the thesis in executable form</h2>
 <p><strong>Canon anchors: §4 enforcement mechanisms, §10 ratification flow. Contracts: <code>contracts/C-SET-AUTHORIZATION.md</code>, <code>contracts/C-RATIFICATION-PACKET.md</code>, <code>contracts/COST-CAPS.md</code>, <code>contracts/SPEC-BUILD-CLASS-STANDING-APPROVAL.md</code>.</strong></p>
 <p>This is the machinery the whole architecture exists to carry: the set, not the change, is what gets authorized, with foundation assembling and assessing and the independent human ratifying. New at v2.7: the build-class predicate, a standing approval for a named class of acts that need no pen, proven in both polarities.</p>
-<table>
+<div class="scrollTable" tabindex="0"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -383,90 +345,90 @@ a{color:inherit}
 </thead>
 <tbody>
 <tr>
-<td><code>contracts/C-SET-AUTHORIZATION.md</code></td>
-<td>The governing model: the round-trip flow, the enforced mechanisms (conformance, footprint coverage, joint-edge coherence, the cost brake), the member-as-manifest rule, the check-reference, the definition of done. <strong>Core read, by role.</strong></td>
+<td data-heading="File"><code>contracts/C-SET-AUTHORIZATION.md</code></td>
+<td data-heading="What it is and what runs it">The governing model: the round-trip flow, the enforced mechanisms (conformance, footprint coverage, joint-edge coherence, the cost brake), the member-as-manifest rule, the check-reference, the definition of done. <strong>Core read, by role.</strong></td>
 </tr>
 <tr>
-<td><code>contracts/C-RATIFICATION-PACKET.md</code></td>
-<td>The packet schema <code>ratify.sh assemble</code> writes and the operator's decision taxonomy reads. <strong>Core read, by role.</strong></td>
+<td data-heading="File"><code>contracts/C-RATIFICATION-PACKET.md</code></td>
+<td data-heading="What it is and what runs it">The packet schema <code>ratify.sh assemble</code> writes and the operator's decision taxonomy reads. <strong>Core read, by role.</strong></td>
 </tr>
 <tr>
-<td><code>contracts/COST-CAPS.md</code></td>
-<td>The declared cost envelope the cost brake prices against, two adopter slots.</td>
+<td data-heading="File"><code>contracts/COST-CAPS.md</code></td>
+<td data-heading="What it is and what runs it">The declared cost envelope the cost brake prices against, two adopter slots.</td>
 </tr>
 <tr>
-<td><code>contracts/CONSTANTS.md</code></td>
-<td>The generated generic subset of the origin's constants: only the declared state condition that <code>scripts/boot-check.sh</code> reads; every project operational constant stays with the declaring project.</td>
+<td data-heading="File"><code>contracts/CONSTANTS.md</code></td>
+<td data-heading="What it is and what runs it">The generated generic subset of the origin's constants: only the declared state condition that <code>scripts/boot-check.sh</code> reads; every project operational constant stays with the declaring project.</td>
 </tr>
 <tr>
-<td><code>contracts/READINESS.md</code></td>
-<td>When an output may be called ready: the readiness bar every return and packet is held to.</td>
+<td data-heading="File"><code>contracts/READINESS.md</code></td>
+<td data-heading="What it is and what runs it">When an output may be called ready: the readiness bar every return and packet is held to.</td>
 </tr>
 <tr>
-<td><code>contracts/SPEC-BUILD-CLASS-STANDING-APPROVAL.md</code></td>
-<td>The build-class standing approval: the class of acts that proceed without a pen, its predicate and its proof bar.</td>
+<td data-heading="File"><code>contracts/SPEC-BUILD-CLASS-STANDING-APPROVAL.md</code></td>
+<td data-heading="What it is and what runs it">The build-class standing approval: the class of acts that proceed without a pen, its predicate and its proof bar.</td>
 </tr>
 <tr>
-<td><code>scripts/pending-set.sh</code></td>
-<td>The ledger instrument, three verbs: <code>list</code> (any seat, read-only), <code>member</code> (a module writes its manifest entry to its own outbox, refused without surfaces), <code>reap</code> (foundation-only: append the pending row to the ledger; the verb the upgrade runbook relies on).</td>
+<td data-heading="File"><code>scripts/pending-set.sh</code></td>
+<td data-heading="What it is and what runs it">The ledger instrument, three verbs: <code>list</code> (any seat, read-only), <code>member</code> (a module writes its manifest entry to its own outbox, refused without surfaces), <code>reap</code> (foundation-only: append the pending row to the ledger; the verb the upgrade runbook relies on).</td>
 </tr>
 <tr>
-<td><code>scripts/ratify.sh</code></td>
-<td>The engine's heart: <code>assemble</code> reads the ledger and every member entry, computes joint edges against the substrate table, writes the packet; <code>assess</code> records foundation's reasoning; <code>ratify</code> records the operator's single decision line. Foundation-only, resolver-gated.</td>
+<td data-heading="File"><code>scripts/ratify.sh</code></td>
+<td data-heading="What it is and what runs it">The engine's heart: <code>assemble</code> reads the ledger and every member entry, computes joint edges against the substrate table, writes the packet; <code>assess</code> records foundation's reasoning; <code>ratify</code> records the operator's single decision line. Foundation-only, resolver-gated.</td>
 </tr>
 <tr>
-<td><code>scripts/cost-guard.sh</code></td>
-<td>The cost brake: reads the usage ledger, prices rows against the caps, closed exit-code set, unreadable ledger halts. Vendor-neutral at the pin.</td>
+<td data-heading="File"><code>scripts/cost-guard.sh</code></td>
+<td data-heading="What it is and what runs it">The cost brake: reads the usage ledger, prices rows against the caps, closed exit-code set, unreadable ledger halts. Vendor-neutral at the pin.</td>
 </tr>
 <tr>
-<td><code>scripts/criteria-redpole.sh</code></td>
-<td>The mechanical half of the auditor's criteria-adequacy check: a set's criteria must have a red pole.</td>
+<td data-heading="File"><code>scripts/criteria-redpole.sh</code></td>
+<td data-heading="What it is and what runs it">The mechanical half of the auditor's criteria-adequacy check: a set's criteria must have a red pole.</td>
 </tr>
 <tr>
-<td><code>scripts/structure-of-record.sh</code></td>
-<td>The check-reference gate: a packet cites the structure of record it was judged against.</td>
+<td data-heading="File"><code>scripts/structure-of-record.sh</code></td>
+<td data-heading="What it is and what runs it">The check-reference gate: a packet cites the structure of record it was judged against.</td>
 </tr>
 <tr>
-<td><code>scripts/build-class-check.sh</code></td>
-<td>The build-class predicate gate, four checks, fail-closed: is this act in the standing class, or does it need the pen.</td>
+<td data-heading="File"><code>scripts/build-class-check.sh</code></td>
+<td data-heading="What it is and what runs it">The build-class predicate gate, four checks, fail-closed: is this act in the standing class, or does it need the pen.</td>
 </tr>
 <tr>
-<td><code>_index/authz-enforcers.tsv</code></td>
-<td>Operative data for the build-class predicate: which enforcer covers which authorization input; <code>scope</code> is <code>engine</code> or <code>origin</code>.</td>
+<td data-heading="File"><code>_index/authz-enforcers.tsv</code></td>
+<td data-heading="What it is and what runs it">Operative data for the build-class predicate: which enforcer covers which authorization input; <code>scope</code> is <code>engine</code> or <code>origin</code>.</td>
 </tr>
 <tr>
-<td><code>_index/substrates.tsv</code></td>
-<td>The substrate vocabulary a declared-effects key is read against by <code>assemble</code>; engine rows ship, the adopter adds its own with scope <code>origin</code>.</td>
+<td data-heading="File"><code>_index/substrates.tsv</code></td>
+<td data-heading="What it is and what runs it">The substrate vocabulary a declared-effects key is read against by <code>assemble</code>; engine rows ship, the adopter adds its own with scope <code>origin</code>.</td>
 </tr>
 <tr>
-<td><code>_index/engine-paths.tsv</code></td>
-<td>Declared engine paths: the files the shipped engine itself writes or reads at run time, the fourth exit of the footprint rule. <strong>Core read, by role.</strong></td>
+<td data-heading="File"><code>_index/engine-paths.tsv</code></td>
+<td data-heading="What it is and what runs it">Declared engine paths: the files the shipped engine itself writes or reads at run time, the fourth exit of the footprint rule. <strong>Core read, by role.</strong></td>
 </tr>
 <tr>
-<td><code>probes/set-gate/probe_footprint_coverage_flip.sh</code></td>
-<td><code>assemble</code> refuses a set that does not cover its requirement's declared footprint; flip-proven.</td>
+<td data-heading="File"><code>probes/set-gate/probe_footprint_coverage_flip.sh</code></td>
+<td data-heading="What it is and what runs it"><code>assemble</code> refuses a set that does not cover its requirement's declared footprint; flip-proven.</td>
 </tr>
 <tr>
-<td><code>probes/set-gate/probe_semantic_hunt_flip.sh</code></td>
-<td>The semantic-hunt slot is unskippable: a merge decision refuses on a missing or incomplete hunt.</td>
+<td data-heading="File"><code>probes/set-gate/probe_semantic_hunt_flip.sh</code></td>
+<td data-heading="What it is and what runs it">The semantic-hunt slot is unskippable: a merge decision refuses on a missing or incomplete hunt.</td>
 </tr>
 <tr>
-<td><code>probes/build-class/probe_build_class_predicate_v1.sh</code></td>
-<td>Standing probe over the predicate's operative data.</td>
+<td data-heading="File"><code>probes/build-class/probe_build_class_predicate_v1.sh</code></td>
+<td data-heading="What it is and what runs it">Standing probe over the predicate's operative data.</td>
 </tr>
 <tr>
-<td><code>probes/build-class/proof_arming_both_polarity_v1.sh</code></td>
-<td>The build-class completion bar as a runnable instrument: the gate seen to pass and seen to fail.</td>
+<td data-heading="File"><code>probes/build-class/proof_arming_both_polarity_v1.sh</code></td>
+<td data-heading="What it is and what runs it">The build-class completion bar as a runnable instrument: the gate seen to pass and seen to fail.</td>
 </tr>
 <tr>
-<td><code>docs/EXPORT-set-authorization.md</code></td>
-<td>The methodology export: the thesis, enforcement and first-execution method as a portable narrative, written for reading rather than running.</td>
+<td data-heading="File"><code>docs/EXPORT-set-authorization.md</code></td>
+<td data-heading="What it is and what runs it">The methodology export: the thesis, enforcement and first-execution method as a portable narrative, written for reading rather than running.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="s5">5 The work lifecycle, dispatch to audited closure</h2>
 <p><strong>Canon anchors: §3 discipline rules, §4 receipts. Schemas: the <code>schema/</code> directory whole.</strong></p>
-<table>
+<div class="scrollTable" tabindex="0"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -475,50 +437,50 @@ a{color:inherit}
 </thead>
 <tbody>
 <tr>
-<td><code>schema/state-machine.md</code></td>
-<td>The work-package lifecycle with the no-fake-closures property as graph structure: no edge from in-progress to closed; only an auditor-reproduced receipt closes.</td>
+<td data-heading="File"><code>schema/state-machine.md</code></td>
+<td data-heading="Role">The work-package lifecycle with the no-fake-closures property as graph structure: no edge from in-progress to closed; only an auditor-reproduced receipt closes.</td>
 </tr>
 <tr>
-<td><code>schema/work-package.md</code></td>
-<td>The typed shape of the unit of work.</td>
+<td data-heading="File"><code>schema/work-package.md</code></td>
+<td data-heading="Role">The typed shape of the unit of work.</td>
 </tr>
 <tr>
-<td><code>schema/receipt.md</code></td>
-<td>The typed shape of the proof it ran.</td>
+<td data-heading="File"><code>schema/receipt.md</code></td>
+<td data-heading="Role">The typed shape of the proof it ran.</td>
 </tr>
 <tr>
-<td><code>schema/verification.md</code></td>
-<td>Four rings, the probe-guard rule and the acceptance function.</td>
+<td data-heading="File"><code>schema/verification.md</code></td>
+<td data-heading="Role">Four rings, the probe-guard rule and the acceptance function.</td>
 </tr>
 <tr>
-<td><code>schema/concurrency.md</code></td>
-<td>The parallel-worker ceiling under which lanes and workers overlap, named by class.</td>
+<td data-heading="File"><code>schema/concurrency.md</code></td>
+<td data-heading="Role">The parallel-worker ceiling under which lanes and workers overlap, named by class.</td>
 </tr>
 <tr>
-<td><code>dispatch/LATEST.md</code></td>
-<td>The live hub pointer, spine-protected, so status is read from a file rather than a screenshot; ships as the skeleton.</td>
+<td data-heading="File"><code>dispatch/LATEST.md</code></td>
+<td data-heading="Role">The live hub pointer, spine-protected, so status is read from a file rather than a screenshot; ships as the skeleton.</td>
 </tr>
 <tr>
-<td><code>docs/OPERATING-DISCIPLINE.md</code></td>
-<td>Completion, verification and state that survives a restart: the contract form of canon §3.</td>
+<td data-heading="File"><code>docs/OPERATING-DISCIPLINE.md</code></td>
+<td data-heading="Role">Completion, verification and state that survives a restart: the contract form of canon §3.</td>
 </tr>
 <tr>
-<td><code>disciplines.md</code></td>
-<td>The standing disciplines, each with its trigger and its cite, which the creed scan reads at every boundary. One prose line carries an upstream catalogue-identifier word (known residue, cured at 2.8). <strong>Core read, every seat.</strong></td>
+<td data-heading="File"><code>disciplines.md</code></td>
+<td data-heading="Role">The standing disciplines, each with its trigger and its cite, which the creed scan reads at every boundary. One prose line carries an upstream catalogue-identifier word (known residue, cured at 2.8). <strong>Core read, every seat.</strong></td>
 </tr>
 <tr>
-<td><code>_index/boot-roster.md</code></td>
-<td>The generated boot roster: which disciplines every seat reads at boot, rendered from <code>disciplines.md</code>.</td>
+<td data-heading="File"><code>_index/boot-roster.md</code></td>
+<td data-heading="Role">The generated boot roster: which disciplines every seat reads at boot, rendered from <code>disciplines.md</code>.</td>
 </tr>
 <tr>
-<td><code>scripts/gen-boot-roster.sh</code></td>
-<td>Renders the boot roster from the disciplines and their annotations.</td>
+<td data-heading="File"><code>scripts/gen-boot-roster.sh</code></td>
+<td data-heading="Role">Renders the boot roster from the disciplines and their annotations.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="s6">6 Merge, reap, and lane currency</h2>
 <p><strong>Canon anchor: §7.2 retirement as the mirror of provisioning.</strong></p>
-<table>
+<div class="scrollTable" tabindex="0"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -527,38 +489,38 @@ a{color:inherit}
 </thead>
 <tbody>
 <tr>
-<td><code>scripts/reap_at_merge.sh</code></td>
-<td>Audit-at-merge, the merge-time backstop: substrate guard, the forced-merge-path sentinel, the five-state prefix match. Run by foundation at every module merge.</td>
+<td data-heading="File"><code>scripts/reap_at_merge.sh</code></td>
+<td data-heading="What it is and what runs it">Audit-at-merge, the merge-time backstop: substrate guard, the forced-merge-path sentinel, the five-state prefix match. Run by foundation at every module merge.</td>
 </tr>
 <tr>
-<td><code>scripts/reaper.sh</code></td>
-<td>The worktree-lifecycle reaper: reap-at-merge cleanup, stale-lock reaping, the force-remove guard. Lane-agnostic.</td>
+<td data-heading="File"><code>scripts/reaper.sh</code></td>
+<td data-heading="What it is and what runs it">The worktree-lifecycle reaper: reap-at-merge cleanup, stale-lock reaping, the force-remove guard. Lane-agnostic.</td>
 </tr>
 <tr>
-<td><code>scripts/reap-safe.sh</code></td>
-<td>The standing reap guard: a reap never removes a worktree whose lane still holds unmerged work.</td>
+<td data-heading="File"><code>scripts/reap-safe.sh</code></td>
+<td data-heading="What it is and what runs it">The standing reap guard: a reap never removes a worktree whose lane still holds unmerged work.</td>
 </tr>
 <tr>
-<td><code>scripts/set-membership.sh</code></td>
-<td>No cherry-pick, as one sourced function with two callers: the merge reaper and the pre-merge hook.</td>
+<td data-heading="File"><code>scripts/set-membership.sh</code></td>
+<td data-heading="What it is and what runs it">No cherry-pick, as one sourced function with two callers: the merge reaper and the pre-merge hook.</td>
 </tr>
 <tr>
-<td><code>scripts/lane_currency_gate.sh</code></td>
-<td>The spine-to-module mirror of reap: brings a module lane content-fresh with the trunk without letting it touch the spine.</td>
+<td data-heading="File"><code>scripts/lane_currency_gate.sh</code></td>
+<td data-heading="What it is and what runs it">The spine-to-module mirror of reap: brings a module lane content-fresh with the trunk without letting it touch the spine.</td>
 </tr>
 <tr>
-<td><code>probes/set-gate/probe_module_adopt_merge_guard.sh</code></td>
-<td>The module-adopt merge guard acceptance probe.</td>
+<td data-heading="File"><code>probes/set-gate/probe_module_adopt_merge_guard.sh</code></td>
+<td data-heading="What it is and what runs it">The module-adopt merge guard acceptance probe.</td>
 </tr>
 <tr>
-<td><code>.gitattributes</code></td>
-<td>Union-merge for a lane's ignore file at a currency sync, so a lane never loses its own ignores to the trunk's. Package-authored from the origin's rule.</td>
+<td data-heading="File"><code>.gitattributes</code></td>
+<td data-heading="What it is and what runs it">Union-merge for a lane's ignore file at a currency sync, so a lane never loses its own ignores to the trunk's. Package-authored from the origin's rule.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="s7">7 Communication, relay, transport integrity, and escalation</h2>
 <p><strong>Canon anchors: §5 communication architecture (transport lives outside every participant), §4 the reconciliation diff. Contract: <code>contracts/SPEC-DOORBELL.md</code>. Protocol: <code>_knowledge/COORDINATION.md</code>.</strong></p>
-<table>
+<div class="scrollTable" tabindex="0"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -567,96 +529,96 @@ a{color:inherit}
 </thead>
 <tbody>
 <tr>
-<td><code>scripts/inbox.sh</code></td>
-<td>The lane-resolved spine-inbox reader, the hub-and-spoke relay engine. Every lane's first action each turn.</td>
+<td data-heading="File"><code>scripts/inbox.sh</code></td>
+<td data-heading="What it is and what runs it">The lane-resolved spine-inbox reader, the hub-and-spoke relay engine. Every lane's first action each turn.</td>
 </tr>
 <tr>
-<td><code>scripts/inboxf.sh</code></td>
-<td>The hub read: foundation's boundary instrument over every lane's outbox. Carries one sibling-folder default an adopter's path overrides (known residue).</td>
+<td data-heading="File"><code>scripts/inboxf.sh</code></td>
+<td data-heading="What it is and what runs it">The hub read: foundation's boundary instrument over every lane's outbox. Carries one sibling-folder default an adopter's path overrides (known residue).</td>
 </tr>
 <tr>
-<td><code>scripts/consume-core.sh</code></td>
-<td>The one consume, seen and shown state machine both readers source.</td>
+<td data-heading="File"><code>scripts/consume-core.sh</code></td>
+<td data-heading="What it is and what runs it">The one consume, seen and shown state machine both readers source.</td>
 </tr>
 <tr>
-<td><code>scripts/doorbell.sh</code></td>
-<td>The doorbell wrapper: tmux is the bell, the git inbox is the transport, payload never rides the bell, a dropped bell delays and never loses.</td>
+<td data-heading="File"><code>scripts/doorbell.sh</code></td>
+<td data-heading="What it is and what runs it">The doorbell wrapper: tmux is the bell, the git inbox is the transport, payload never rides the bell, a dropped bell delays and never loses.</td>
 </tr>
 <tr>
-<td><code>scripts/signal.sh</code></td>
-<td>The durable operator-to-seat signal: directives become files.</td>
+<td data-heading="File"><code>scripts/signal.sh</code></td>
+<td data-heading="What it is and what runs it">The durable operator-to-seat signal: directives become files.</td>
 </tr>
 <tr>
-<td><code>scripts/status.sh</code></td>
-<td>Observable state without attaching to a pane.</td>
+<td data-heading="File"><code>scripts/status.sh</code></td>
+<td data-heading="What it is and what runs it">Observable state without attaching to a pane.</td>
 </tr>
 <tr>
-<td><code>scripts/inbox-age-filer.sh</code></td>
-<td>Canon §7.4(b) inbox-age liveness, filed from outside the seat.</td>
+<td data-heading="File"><code>scripts/inbox-age-filer.sh</code></td>
+<td data-heading="What it is and what runs it">Canon §7.4(b) inbox-age liveness, filed from outside the seat.</td>
 </tr>
 <tr>
-<td><code>contracts/SPEC-DOORBELL.md</code></td>
-<td>The transport contract: relays move by git, the doorbell wakes, reconciliation proves arrival. <strong>Core read, by role.</strong></td>
+<td data-heading="File"><code>contracts/SPEC-DOORBELL.md</code></td>
+<td data-heading="What it is and what runs it">The transport contract: relays move by git, the doorbell wakes, reconciliation proves arrival. <strong>Core read, by role.</strong></td>
 </tr>
 <tr>
-<td><code>_knowledge/COORDINATION.md</code></td>
-<td>The coordination protocol: hub-and-spoke, inbox and outbox, the integrator clauses, the module-to-foundation asymmetry. Ships as the generic integrator protocol. <strong>Core read, every seat.</strong></td>
+<td data-heading="File"><code>_knowledge/COORDINATION.md</code></td>
+<td data-heading="What it is and what runs it">The coordination protocol: hub-and-spoke, inbox and outbox, the integrator clauses, the module-to-foundation asymmetry. Ships as the generic integrator protocol. <strong>Core read, every seat.</strong></td>
 </tr>
 <tr>
-<td><code>scripts/reconciliation-diff.sh</code></td>
-<td>Canon §4's bidirectional transport-integrity check, one mechanism: both sides enumerate, the difference is named, empty-both-sides is an error. Carries one sibling-folder default an adopter's path overrides (known residue).</td>
+<td data-heading="File"><code>scripts/reconciliation-diff.sh</code></td>
+<td data-heading="What it is and what runs it">Canon §4's bidirectional transport-integrity check, one mechanism: both sides enumerate, the difference is named, empty-both-sides is an error. Carries one sibling-folder default an adopter's path overrides (known residue).</td>
 </tr>
 <tr>
-<td><code>probes/reconciliation-diff/README.md</code></td>
-<td>The seen-to-fail evidence index for the reconciliation diff's acceptance poles.</td>
+<td data-heading="File"><code>probes/reconciliation-diff/README.md</code></td>
+<td data-heading="What it is and what runs it">The seen-to-fail evidence index for the reconciliation diff's acceptance poles.</td>
 </tr>
 <tr>
-<td><code>probes/reconciliation-diff/probe_ac1_ac6_battery_v1.sh</code></td>
-<td>Acceptance battery AC1 to AC6 over the diff.</td>
+<td data-heading="File"><code>probes/reconciliation-diff/probe_ac1_ac6_battery_v1.sh</code></td>
+<td data-heading="What it is and what runs it">Acceptance battery AC1 to AC6 over the diff.</td>
 </tr>
 <tr>
-<td><code>probes/reconciliation-diff/probe_ac7_ac8_seeded_poles_v1.sh</code></td>
-<td>The seeded poles AC7 and AC8.</td>
+<td data-heading="File"><code>probes/reconciliation-diff/probe_ac7_ac8_seeded_poles_v1.sh</code></td>
+<td data-heading="What it is and what runs it">The seeded poles AC7 and AC8.</td>
 </tr>
 <tr>
-<td><code>probes/reconciliation-diff/probe_ac9_zero_zero_unreadable_v1.sh</code></td>
-<td>AC9: both sides enumerating empty must exit 3, never 0.</td>
+<td data-heading="File"><code>probes/reconciliation-diff/probe_ac9_zero_zero_unreadable_v1.sh</code></td>
+<td data-heading="What it is and what runs it">AC9: both sides enumerating empty must exit 3, never 0.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_hub_reachability.sh</code></td>
-<td>Every lane can ring the hub under the hub's current session name.</td>
+<td data-heading="File"><code>probes/governance/probe_hub_reachability.sh</code></td>
+<td data-heading="What it is and what runs it">Every lane can ring the hub under the hub's current session name.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_hub_reachability_poles.sh</code></td>
-<td>Its poles; pole 1 reads live state (declared residue at 2.7).</td>
+<td data-heading="File"><code>probes/governance/probe_hub_reachability_poles.sh</code></td>
+<td data-heading="What it is and what runs it">Its poles; pole 1 reads live state (declared residue at 2.7).</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_window_plan_transport.sh</code></td>
-<td>Red and green poles for the transport rows of the window plan: inbox, hub read, consume core, lane surface.</td>
+<td data-heading="File"><code>probes/governance/probe_window_plan_transport.sh</code></td>
+<td data-heading="What it is and what runs it">Red and green poles for the transport rows of the window plan: inbox, hub read, consume core, lane surface.</td>
 </tr>
 <tr>
-<td><code>probes/set-gate/probe_consume_premise.sh</code></td>
-<td>Premise-at-pickup poles: a consumed relay carries the premise it was consumed under.</td>
+<td data-heading="File"><code>probes/set-gate/probe_consume_premise.sh</code></td>
+<td data-heading="What it is and what runs it">Premise-at-pickup poles: a consumed relay carries the premise it was consumed under.</td>
 </tr>
 <tr>
-<td><code>probes/set-gate/probe_inbox_consume_parity.sh</code></td>
-<td>The hub's consume interface and the lane's agree.</td>
+<td data-heading="File"><code>probes/set-gate/probe_inbox_consume_parity.sh</code></td>
+<td data-heading="What it is and what runs it">The hub's consume interface and the lane's agree.</td>
 </tr>
 <tr>
-<td><code>probes/set-gate/probe_govcheck_relay_ref.sh</code></td>
-<td>The governance-check gate resolves a relay reference on a lane outbox path.</td>
+<td data-heading="File"><code>probes/set-gate/probe_govcheck_relay_ref.sh</code></td>
+<td data-heading="What it is and what runs it">The governance-check gate resolves a relay reference on a lane outbox path.</td>
 </tr>
 <tr>
-<td><code>docs/examples/escalation-003.md</code></td>
-<td>The shipped worked example of a lane reaching an authorization boundary it cannot resolve, so an adopter's first conflict has a filed precedent. Package-authored.</td>
+<td data-heading="File"><code>docs/examples/escalation-003.md</code></td>
+<td data-heading="What it is and what runs it">The shipped worked example of a lane reaching an authorization boundary it cannot resolve, so an adopter's first conflict has a filed precedent. Package-authored.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="s8">8 Standing audit, the governance index, and the record</h2>
 <p><strong>Canon anchors: §4 enforcement mechanisms (invariants are probed, not asserted), §13 the completeness firewall. Contract: <code>contracts/SPEC-GOVERNANCE-INDEX.md</code>.</strong></p>
 <p>Two halves: the audit that fires on every commit and at every seat boundary, and the governance index that turns the record into something a command can cite.</p>
 <p><strong>The audit half:</strong></p>
-<table>
+<div class="scrollTable" tabindex="0"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -665,77 +627,77 @@ a{color:inherit}
 </thead>
 <tbody>
 <tr>
-<td><code>agents/post-commit-hook.sh</code></td>
-<td>The lane-aware reap-then-audit hook, canonical source for <code>.git/hooks/post-commit</code>: module marker and push, foundation reap plus push plus doorbell, then the auditor.</td>
+<td data-heading="File"><code>agents/post-commit-hook.sh</code></td>
+<td data-heading="What it is and what runs it">The lane-aware reap-then-audit hook, canonical source for <code>.git/hooks/post-commit</code>: module marker and push, foundation reap plus push plus doorbell, then the auditor.</td>
 </tr>
 <tr>
-<td><code>scripts/install_post_commit_hook.sh</code></td>
-<td>Its installer.</td>
+<td data-heading="File"><code>scripts/install_post_commit_hook.sh</code></td>
+<td data-heading="What it is and what runs it">Its installer.</td>
 </tr>
 <tr>
-<td><code>agents/auditor-contract.md</code></td>
-<td>The post-commit auditor: re-run, never trust; observe, never author.</td>
+<td data-heading="File"><code>agents/auditor-contract.md</code></td>
+<td data-heading="What it is and what runs it">The post-commit auditor: re-run, never trust; observe, never author.</td>
 </tr>
 <tr>
-<td><code>agents/audit-system-prompt.md</code></td>
-<td>The system prompt the hook launches the model half with, opening on the canon §7.5 line.</td>
+<td data-heading="File"><code>agents/audit-system-prompt.md</code></td>
+<td data-heading="What it is and what runs it">The system prompt the hook launches the model half with, opening on the canon §7.5 line.</td>
 </tr>
 <tr>
-<td><code>scripts/code-auditor.sh</code></td>
-<td>The code half of the audit split: fires on every commit, zero model calls, covers what a script can prove.</td>
+<td data-heading="File"><code>scripts/code-auditor.sh</code></td>
+<td data-heading="What it is and what runs it">The code half of the audit split: fires on every commit, zero model calls, covers what a script can prove.</td>
 </tr>
 <tr>
-<td><code>scripts/auditor-usage-record.sh</code></td>
-<td>The usage recorder: model usage in the audit written to the ledger the budget probe reads.</td>
+<td data-heading="File"><code>scripts/auditor-usage-record.sh</code></td>
+<td data-heading="What it is and what runs it">The usage recorder: model usage in the audit written to the ledger the budget probe reads.</td>
 </tr>
 <tr>
-<td><code>scripts/audit-seal.sh</code></td>
-<td>The one seal writer at a boundary: restart, shutdown or manual; called by the stop hook, the seat exit, the boot check, the merge reaper and the post-commit hook.</td>
+<td data-heading="File"><code>scripts/audit-seal.sh</code></td>
+<td data-heading="What it is and what runs it">The one seal writer at a boundary: restart, shutdown or manual; called by the stop hook, the seat exit, the boot check, the merge reaper and the post-commit hook.</td>
 </tr>
 <tr>
-<td><code>scripts/seal-rulings.sh</code></td>
-<td>The ruling seal form, mechanized: a ruling's content half and its masthead sealed together.</td>
+<td data-heading="File"><code>scripts/seal-rulings.sh</code></td>
+<td data-heading="What it is and what runs it">The ruling seal form, mechanized: a ruling's content half and its masthead sealed together.</td>
 </tr>
 <tr>
-<td><code>agents/standing-probes.yaml</code></td>
-<td>The declared registry of the seven standing probes with path, run_by and schedule: auditor liveness, the two set-gate flips, the build-class predicate, governance-index drift, hub reachability, auditor model pin. An invariant's health is its streak here, not its prose.</td>
+<td data-heading="File"><code>agents/standing-probes.yaml</code></td>
+<td data-heading="What it is and what runs it">The declared registry of the seven standing probes with path, run_by and schedule: auditor liveness, the two set-gate flips, the build-class predicate, governance-index drift, hub reachability, auditor model pin. An invariant's health is its streak here, not its prose.</td>
 </tr>
 <tr>
-<td><code>_index/probe-tiers.tsv</code></td>
-<td>The tier of each standing probe: gate candidate, per commit on trigger, or excluded; what the code auditor schedules by.</td>
+<td data-heading="File"><code>_index/probe-tiers.tsv</code></td>
+<td data-heading="What it is and what runs it">The tier of each standing probe: gate candidate, per commit on trigger, or excluded; what the code auditor schedules by.</td>
 </tr>
 <tr>
-<td><code>probes/auditor/probe_auditor_model_pin_v1.sh</code></td>
-<td>The auditor runs on the pinned model, not whatever the harness defaults to.</td>
+<td data-heading="File"><code>probes/auditor/probe_auditor_model_pin_v1.sh</code></td>
+<td data-heading="What it is and what runs it">The auditor runs on the pinned model, not whatever the harness defaults to.</td>
 </tr>
 <tr>
-<td><code>probes/foundation/probe_auditor_liveness_v1.py</code></td>
-<td>Liveness of the post-commit trigger itself, checked from outside the participant. Above 8-character commit abbreviation its Arm A reports a false FAIL, never a false PASS (declared residue, cure named for 2.8).</td>
+<td data-heading="File"><code>probes/foundation/probe_auditor_liveness_v1.py</code></td>
+<td data-heading="What it is and what runs it">Liveness of the post-commit trigger itself, checked from outside the participant. Above 8-character commit abbreviation its Arm A reports a false FAIL, never a false PASS (declared residue, cure named for 2.8).</td>
 </tr>
 <tr>
-<td><code>probes/budget/probe_efficiency_budget.sh</code></td>
-<td>The budget probe: the hot files stay under their byte caps; a measuring instrument, not a judgment.</td>
+<td data-heading="File"><code>probes/budget/probe_efficiency_budget.sh</code></td>
+<td data-heading="What it is and what runs it">The budget probe: the hot files stay under their byte caps; a measuring instrument, not a judgment.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_loop_cure_e12.sh</code></td>
-<td>The loop-cure poles: the audit seal, the code auditor and the ledger instruments cannot re-enter themselves.</td>
+<td data-heading="File"><code>probes/governance/probe_loop_cure_e12.sh</code></td>
+<td data-heading="What it is and what runs it">The loop-cure poles: the audit seal, the code auditor and the ledger instruments cannot re-enter themselves.</td>
 </tr>
 <tr>
-<td><code>issues_register.md</code></td>
-<td>The single append-aware defect and named-wait record, hypotheses not facts, seeded empty.</td>
+<td data-heading="File"><code>issues_register.md</code></td>
+<td data-heading="What it is and what runs it">The single append-aware defect and named-wait record, hypotheses not facts, seeded empty.</td>
 </tr>
 <tr>
-<td><code>scripts/audit_issue_register.py</code></td>
-<td>The register's discipline tool: push-drift flagging and register-shape enforcement.</td>
+<td data-heading="File"><code>scripts/audit_issue_register.py</code></td>
+<td data-heading="What it is and what runs it">The register's discipline tool: push-drift flagging and register-shape enforcement.</td>
 </tr>
 <tr>
-<td><code>scripts/check_orchestration_freshness.sh</code></td>
-<td>The orchestration-freshness probe body over the session-state surface and the decision log.</td>
+<td data-heading="File"><code>scripts/check_orchestration_freshness.sh</code></td>
+<td data-heading="What it is and what runs it">The orchestration-freshness probe body over the session-state surface and the decision log.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>The governance-index half:</strong></p>
-<table>
+<div class="scrollTable" tabindex="0"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -744,106 +706,106 @@ a{color:inherit}
 </thead>
 <tbody>
 <tr>
-<td><code>contracts/SPEC-GOVERNANCE-INDEX.md</code></td>
-<td>The governance index, its retrievers, and the commit-time creed gate. <strong>Core read, by role.</strong></td>
+<td data-heading="File"><code>contracts/SPEC-GOVERNANCE-INDEX.md</code></td>
+<td data-heading="What it is and what runs it">The governance index, its retrievers, and the commit-time creed gate. <strong>Core read, by role.</strong></td>
 </tr>
 <tr>
-<td><code>scripts/gen-governance-index.sh</code></td>
-<td>Derives the index from the tri-corpus: contracts, canon and disciplines, joined to the curated annotations.</td>
+<td data-heading="File"><code>scripts/gen-governance-index.sh</code></td>
+<td data-heading="What it is and what runs it">Derives the index from the tri-corpus: contracts, canon and disciplines, joined to the curated annotations.</td>
 </tr>
 <tr>
-<td><code>_index/governance.tsv</code></td>
-<td>The derived index itself (a build artifact, never hand-edited): regenerated at package build by the shipped <code>scripts/gen-governance-index.sh</code> within a ruled line bound; against the pin's blob it differs in exactly one comment line, the frame line that names the public canon's blob instead of the origin's internal one. The one <code>derived</code> row of the package.</td>
+<td data-heading="File"><code>_index/governance.tsv</code></td>
+<td data-heading="What it is and what runs it">The derived index itself (a build artifact, never hand-edited): regenerated at package build by the shipped <code>scripts/gen-governance-index.sh</code> within a ruled line bound; against the pin's blob it differs in exactly one comment line, the frame line that names the public canon's blob instead of the origin's internal one. The one <code>derived</code> row of the package.</td>
 </tr>
 <tr>
-<td><code>_index/annotations.tsv</code></td>
-<td>Curated metadata for the index rows, the join partner of the derived id set.</td>
+<td data-heading="File"><code>_index/annotations.tsv</code></td>
+<td data-heading="What it is and what runs it">Curated metadata for the index rows, the join partner of the derived id set.</td>
 </tr>
 <tr>
-<td><code>_index/layers.tsv</code></td>
-<td>Per-row layer and disposition for the index.</td>
+<td data-heading="File"><code>_index/layers.tsv</code></td>
+<td data-heading="What it is and what runs it">Per-row layer and disposition for the index.</td>
 </tr>
 <tr>
-<td><code>_index/mechanisms.tsv</code></td>
-<td>Index rows that are not a single contract file, entry, invariant or canon section.</td>
+<td data-heading="File"><code>_index/mechanisms.tsv</code></td>
+<td data-heading="What it is and what runs it">Index rows that are not a single contract file, entry, invariant or canon section.</td>
 </tr>
 <tr>
-<td><code>_index/preservation.tsv</code></td>
-<td>Where each merged or retired row's protection now lives.</td>
+<td data-heading="File"><code>_index/preservation.tsv</code></td>
+<td data-heading="What it is and what runs it">Where each merged or retired row's protection now lives.</td>
 </tr>
 <tr>
-<td><code>_index/coverage-baseline.tsv</code></td>
-<td>The before side of the rule that net governance coverage may not decrease.</td>
+<td data-heading="File"><code>_index/coverage-baseline.tsv</code></td>
+<td data-heading="What it is and what runs it">The before side of the rule that net governance coverage may not decrease.</td>
 </tr>
 <tr>
-<td><code>_index/canon-class-triggers.tsv</code></td>
-<td>Each canon change class mapped to a content trigger and a path trigger.</td>
+<td data-heading="File"><code>_index/canon-class-triggers.tsv</code></td>
+<td data-heading="What it is and what runs it">Each canon change class mapped to a content trigger and a path trigger.</td>
 </tr>
 <tr>
-<td><code>_index/canon-section-map.tsv</code></td>
-<td>Change class to the canon sections a change of that class must cite.</td>
+<td data-heading="File"><code>_index/canon-section-map.tsv</code></td>
+<td data-heading="What it is and what runs it">Change class to the canon sections a change of that class must cite.</td>
 </tr>
 <tr>
-<td><code>contracts/RETIRED-TERMS.tsv</code></td>
-<td>Mechanisms retired by ruling that must not reappear on a law surface; the creed scan reads it.</td>
+<td data-heading="File"><code>contracts/RETIRED-TERMS.tsv</code></td>
+<td data-heading="What it is and what runs it">Mechanisms retired by ruling that must not reappear on a law surface; the creed scan reads it.</td>
 </tr>
 <tr>
-<td><code>scripts/creed-scan.sh</code></td>
-<td>The boundary-time trigger-to-cite breach scanner: a discipline's trigger in a change without its cite is a breach.</td>
+<td data-heading="File"><code>scripts/creed-scan.sh</code></td>
+<td data-heading="What it is and what runs it">The boundary-time trigger-to-cite breach scanner: a discipline's trigger in a change without its cite is a breach.</td>
 </tr>
 <tr>
-<td><code>scripts/creed-scan-spine.sh</code></td>
-<td>Runs the spine's creed-scan bytes at a boundary (stop and session end), never a lane's copy.</td>
+<td data-heading="File"><code>scripts/creed-scan-spine.sh</code></td>
+<td data-heading="What it is and what runs it">Runs the spine's creed-scan bytes at a boundary (stop and session end), never a lane's copy.</td>
 </tr>
 <tr>
-<td><code>scripts/governance.sh</code></td>
-<td>Cite-before-raise: no settled decision is re-raised without citing the record, as a command.</td>
+<td data-heading="File"><code>scripts/governance.sh</code></td>
+<td data-heading="What it is and what runs it">Cite-before-raise: no settled decision is re-raised without citing the record, as a command.</td>
 </tr>
 <tr>
-<td><code>scripts/rulecheck.sh</code></td>
-<td>The draft-time governance retriever: which rows a draft must cite.</td>
+<td data-heading="File"><code>scripts/rulecheck.sh</code></td>
+<td data-heading="What it is and what runs it">The draft-time governance retriever: which rows a draft must cite.</td>
 </tr>
 <tr>
-<td><code>probes/governance-index/probe_governance_index_v1.sh</code></td>
-<td>Standing probe for the index and its retriever: drift between the corpus and the index is a failure.</td>
+<td data-heading="File"><code>probes/governance-index/probe_governance_index_v1.sh</code></td>
+<td data-heading="What it is and what runs it">Standing probe for the index and its retriever: drift between the corpus and the index is a failure.</td>
 </tr>
 <tr>
-<td><code>probes/governance-index/fixtures/positive-prose.tsv</code></td>
-<td>One domain sentence per index row, the retriever's positive fixture.</td>
+<td data-heading="File"><code>probes/governance-index/fixtures/positive-prose.tsv</code></td>
+<td data-heading="What it is and what runs it">One domain sentence per index row, the retriever's positive fixture.</td>
 </tr>
 <tr>
-<td><code>scripts/canon-core.sh</code></td>
-<td>The one canon-edition resolver, sourced by the governance index generator, the creed scan, the governance retriever, the reconciliation diff and two reconciliation probes; three governance probes name the canon file directly.</td>
+<td data-heading="File"><code>scripts/canon-core.sh</code></td>
+<td data-heading="What it is and what runs it">The one canon-edition resolver, sourced by the governance index generator, the creed scan, the governance retriever, the reconciliation diff and two reconciliation probes; three governance probes name the canon file directly.</td>
 </tr>
 <tr>
-<td><code>scripts/rules_manifest.sh</code></td>
-<td>The scoped rules-manifest hash over the guard, resolver and coordination clauses, so rule drift is a fingerprint change.</td>
+<td data-heading="File"><code>scripts/rules_manifest.sh</code></td>
+<td data-heading="What it is and what runs it">The scoped rules-manifest hash over the guard, resolver and coordination clauses, so rule drift is a fingerprint change.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_surface_conformance_v1.sh</code></td>
-<td>The surface-conformance probe, checks A1 to A8: every seat surface carries what the canon says it carries. Its spine-host row makes no network call: NO-SOURCE when the reference carries no pre-commit hook source, else PENDING-CUSTODY by name, never CURRENT.</td>
+<td data-heading="File"><code>probes/governance/probe_surface_conformance_v1.sh</code></td>
+<td data-heading="What it is and what runs it">The surface-conformance probe, checks A1 to A8: every seat surface carries what the canon says it carries. Its spine-host row makes no network call: NO-SOURCE when the reference carries no pre-commit hook source, else PENDING-CUSTODY by name, never CURRENT.</td>
 </tr>
 <tr>
-<td><code>scripts/surface-conformance-spine.sh</code></td>
-<td>Runs the spine's surface-conformance bytes, never a lane's copy.</td>
+<td data-heading="File"><code>scripts/surface-conformance-spine.sh</code></td>
+<td data-heading="What it is and what runs it">Runs the spine's surface-conformance bytes, never a lane's copy.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_application_v1.sh</code></td>
-<td>The application floor for the canon's teachings: each teaching is carried by a named file.</td>
+<td data-heading="File"><code>probes/governance/probe_application_v1.sh</code></td>
+<td data-heading="What it is and what runs it">The application floor for the canon's teachings: each teaching is carried by a named file.</td>
 </tr>
 <tr>
-<td><code>_index/application-carriers.tsv</code></td>
-<td>The teaching source of record and its carrier table, one row per teaching.</td>
+<td data-heading="File"><code>_index/application-carriers.tsv</code></td>
+<td data-heading="What it is and what runs it">The teaching source of record and its carrier table, one row per teaching.</td>
 </tr>
 <tr>
-<td><code>probes/governance/probe_governance_fleet_divergence_v1.sh</code></td>
-<td>Retired pointer stub, kept so a cite resolves; subsumed by the surface-conformance probe.</td>
+<td data-heading="File"><code>probes/governance/probe_governance_fleet_divergence_v1.sh</code></td>
+<td data-heading="What it is and what runs it">Retired pointer stub, kept so a cite resolves; subsumed by the surface-conformance probe.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="s9">9 Instantiation, adoption, and upgrade</h2>
 <p><strong>Canon anchors: §11 packaging and adoption, §12 instantiation checklist. All package-authored.</strong></p>
-<table>
+<div class="scrollTable" tabindex="0"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -852,111 +814,111 @@ a{color:inherit}
 </thead>
 <tbody>
 <tr>
-<td><code>WHY-GMAA.md</code></td>
-<td>The first file an adopter reads and gives a chat session: what the architecture is, the failure it exists to stop, what each shipped mechanism does for the adopter, what it costs, when it fits and when it does not, the five adoption phases, the nine decisions, and exactly what a session asked to assess fit is being asked to do.</td>
+<td data-heading="File"><code>WHY-GMAA.md</code></td>
+<td data-heading="Role">The first file an adopter reads and gives a chat session: what the architecture is, the failure it exists to stop, what each shipped mechanism does for the adopter, what it costs, when it fits and when it does not, the five adoption phases, the nine decisions, and exactly what a session asked to assess fit is being asked to do.</td>
 </tr>
 <tr>
-<td><code>WHY-GMAA.rtf</code></td>
-<td>Its rich-text rendering.</td>
+<td data-heading="File"><code>WHY-GMAA.rtf</code></td>
+<td data-heading="Role">Its rich-text rendering.</td>
 </tr>
 <tr>
-<td><code>ADOPTION-COVER.md</code></td>
-<td>The adoption itself: the five phases (decide, the gate, the folder, the fills, genesis as one command and the lane step), what a fresh adoption prints at boot and what each line means, how later seats are provisioned, both version axes.</td>
+<td data-heading="File"><code>ADOPTION-COVER.md</code></td>
+<td data-heading="Role">The adoption itself: the five phases (decide, the gate, the folder, the fills, genesis as one command and the lane step), what a fresh adoption prints at boot and what each line means, how later seats are provisioned, both version axes.</td>
 </tr>
 <tr>
-<td><code>ADOPTION-COVER.rtf</code></td>
-<td>The same cover in rich text for a reader without a Markdown viewer.</td>
+<td data-heading="File"><code>ADOPTION-COVER.rtf</code></td>
+<td data-heading="Role">The same cover in rich text for a reader without a Markdown viewer.</td>
 </tr>
 <tr>
-<td><code>GETTING-STARTED-LINUX-MAC.md</code></td>
-<td>The adopter's walk from a blank machine to a launched foundation seat: install, sign in, the folder, the chat phases, the one command <code>bash genesis.sh</code> from <code>genesis.conf</code> and its named steps (<code>fill</code>, <code>check</code>, <code>seed</code>, <code>enroll</code>, <code>hooks</code>, the launch), <code>genesis.sh lane</code> for each roster seat, the seeded-fault proof; troubleshooting keyed to the commands' own halt lines.</td>
+<td data-heading="File"><code>GETTING-STARTED-LINUX-MAC.md</code></td>
+<td data-heading="Role">The adopter's walk from a blank machine to a launched foundation seat: install, sign in, the folder, the chat phases, the one command <code>bash genesis.sh</code> from <code>genesis.conf</code> and its named steps (<code>fill</code>, <code>check</code>, <code>seed</code>, <code>enroll</code>, <code>hooks</code>, the launch), <code>genesis.sh lane</code> for each roster seat, the seeded-fault proof; troubleshooting keyed to the commands' own halt lines.</td>
 </tr>
 <tr>
-<td><code>genesis.sh</code></td>
-<td>The onboarding verb in command form (canon §11). With no argument it reads <code>genesis.conf</code>, verifies <code>MANIFEST.sha256</code> at a fresh unzip (before anything is filled; a timestamp marker records it), and runs, in order, each step still undone: <code>fill</code> (replaces one slot in every file that carries it), <code>check</code> (names what is missing; refuses an allow-listed subagent with no definition file), <code>seed</code> (stamps foundation, seeds every declared fill path and the record files, initialises git on the trunk, commits, pushes to <code>origin</code>, runs the boot check), <code>enroll</code> (foundation's key, the roster row, the derived registry), <code>hooks</code> (the five hook files, re-run safe; confirms every lane), and the launch. <code>lane &lt;lane&gt;</code> lands one provisioning set for a roster seat (worktree, stamp, row, inbox, charter, key) as foundation's signed commit through the hooks, then binds the lane's key in its worktree and commits its stamp with it; it resumes at the lane's signing step if an earlier run landed the set and stopped. <code>explain</code> lists every file each step writes.</td>
+<td data-heading="File"><code>genesis.sh</code></td>
+<td data-heading="Role">The onboarding verb in command form (canon §11). With no argument it reads <code>genesis.conf</code>, verifies <code>MANIFEST.sha256</code> at a fresh unzip (before anything is filled; a timestamp marker records it), and runs, in order, each step still undone: <code>fill</code> (replaces one slot in every file that carries it), <code>check</code> (names what is missing; refuses an allow-listed subagent with no definition file), <code>seed</code> (stamps foundation, seeds every declared fill path and the record files, initialises git on the trunk, commits, pushes to <code>origin</code>, runs the boot check), <code>enroll</code> (foundation's key, the roster row, the derived registry), <code>hooks</code> (the five hook files, re-run safe; confirms every lane), and the launch. <code>lane &lt;lane&gt;</code> lands one provisioning set for a roster seat (worktree, stamp, row, inbox, charter, key) as foundation's signed commit through the hooks, then binds the lane's key in its worktree and commits its stamp with it; it resumes at the lane's signing step if an earlier run landed the set and stopped. <code>explain</code> lists every file each step writes.</td>
 </tr>
 <tr>
-<td><code>GETTING-STARTED-LINUX-MAC.rtf</code></td>
-<td>Its rich-text rendering.</td>
+<td data-heading="File"><code>GETTING-STARTED-LINUX-MAC.rtf</code></td>
+<td data-heading="Role">Its rich-text rendering.</td>
 </tr>
 <tr>
-<td><code>CHECKLIST.md</code></td>
-<td>The instantiation checklist as a working plan document: the canon §12 list in executable order, with progress.</td>
+<td data-heading="File"><code>CHECKLIST.md</code></td>
+<td data-heading="Role">The instantiation checklist as a working plan document: the canon §12 list in executable order, with progress.</td>
 </tr>
 <tr>
-<td><code>OPERATOR-GUIDE.pdf</code></td>
-<td>The operator-side companion: what the human at the apex does and answers.</td>
+<td data-heading="File"><code>OPERATOR-GUIDE.pdf</code></td>
+<td data-heading="Role">The operator-side companion: what the human at the apex does and answers.</td>
 </tr>
 <tr>
-<td><code>OPERATOR-CHAT-SETUP.md</code></td>
-<td>The chat-side setup page: project, bootstrap, and why a session wakes up lost without them.</td>
+<td data-heading="File"><code>OPERATOR-CHAT-SETUP.md</code></td>
+<td data-heading="Role">The chat-side setup page: project, bootstrap, and why a session wakes up lost without them.</td>
 </tr>
 <tr>
-<td><code>OPERATOR-CHAT-SETUP.rtf</code></td>
-<td>Its rich-text rendering.</td>
+<td data-heading="File"><code>OPERATOR-CHAT-SETUP.rtf</code></td>
+<td data-heading="Role">Its rich-text rendering.</td>
 </tr>
 <tr>
-<td><code>SLOTS.md</code></td>
-<td>The single inventory of every adopter slot and fill, one row each, checked both ways against the shipped slot table; the slots are filled by <code>genesis.sh fill</code> and the registry fill is derived by <code>genesis.sh enroll</code>; names the literal <code>origin</code> for the adopter's substrate rows.</td>
+<td data-heading="File"><code>SLOTS.md</code></td>
+<td data-heading="Role">The single inventory of every adopter slot and fill, one row each, checked both ways against the shipped slot table; the slots are filled by <code>genesis.sh fill</code> and the registry fill is derived by <code>genesis.sh enroll</code>; names the literal <code>origin</code> for the adopter's substrate rows.</td>
 </tr>
 <tr>
-<td><code>_index/adopter-slots.tsv</code></td>
-<td>The adopter-fill slot table the engine's probes read; the machine twin of <code>SLOTS.md</code>.</td>
+<td data-heading="File"><code>_index/adopter-slots.tsv</code></td>
+<td data-heading="Role">The adopter-fill slot table the engine's probes read; the machine twin of <code>SLOTS.md</code>.</td>
 </tr>
 <tr>
-<td><code>docs/FOUNDATION.md</code></td>
-<td>The project rationale and invariants skeleton, shipped with authoring instructions for the adopting project's chat architect. <strong>Core read, by role.</strong></td>
+<td data-heading="File"><code>docs/FOUNDATION.md</code></td>
+<td data-heading="Role">The project rationale and invariants skeleton, shipped with authoring instructions for the adopting project's chat architect. <strong>Core read, by role.</strong></td>
 </tr>
 <tr>
-<td><code>docs/CHARTER_skeleton.md</code></td>
-<td>The shape of a seat's charter (<code>_boot/CHARTER-&lt;seat&gt;.md</code>): the shipped foundation charter's schema with fills, and the state-source map heading <code>scripts/boot-check.sh</code> parses. The Phase 4 session writes each seat's charter from it; foundation commits it before <code>genesis.sh lane</code>.</td>
+<td data-heading="File"><code>docs/CHARTER_skeleton.md</code></td>
+<td data-heading="Role">The shape of a seat's charter (<code>_boot/CHARTER-&lt;seat&gt;.md</code>): the shipped foundation charter's schema with fills, and the state-source map heading <code>scripts/boot-check.sh</code> parses. The Phase 4 session writes each seat's charter from it; foundation commits it before <code>genesis.sh lane</code>.</td>
 </tr>
 <tr>
-<td><code>docs/CHAT-SEAT-PROJECT-INSTRUCTIONS_skeleton.md</code></td>
-<td>The chat-seat charter skeleton, the §1.1 chat-seat law instantiated per project.</td>
+<td data-heading="File"><code>docs/CHAT-SEAT-PROJECT-INSTRUCTIONS_skeleton.md</code></td>
+<td data-heading="Role">The chat-seat charter skeleton, the §1.1 chat-seat law instantiated per project.</td>
 </tr>
 <tr>
-<td><code>docs/FIELD-EVIDENCE_skeleton.md</code></td>
-<td>The conformed field-evidence log schema, canon §4, seeded per project.</td>
+<td data-heading="File"><code>docs/FIELD-EVIDENCE_skeleton.md</code></td>
+<td data-heading="Role">The conformed field-evidence log schema, canon §4, seeded per project.</td>
 </tr>
 <tr>
-<td><code>docs/BOOT-CHECK-PROPAGATION.md</code></td>
-<td>How the one boot-check script reaches every lane by call, never by copy, and stays there.</td>
+<td data-heading="File"><code>docs/BOOT-CHECK-PROPAGATION.md</code></td>
+<td data-heading="Role">How the one boot-check script reaches every lane by call, never by copy, and stays there.</td>
 </tr>
 <tr>
-<td><code>docs/ENGINE-UPDATE.md</code></td>
-<td>The upgrade runbook: how an adopter takes a new engine release over its filled slots, by hand, each step proven against the shipped scripts. No classifier ships.</td>
+<td data-heading="File"><code>docs/ENGINE-UPDATE.md</code></td>
+<td data-heading="Role">The upgrade runbook: how an adopter takes a new engine release over its filled slots, by hand, each step proven against the shipped scripts. No classifier ships.</td>
 </tr>
 <tr>
-<td><code>FIRST-SET.md</code></td>
-<td>The first unit of work after genesis, one lane and one requirement from dispatch to a ratified merge, every verb in order with the lines a measured run of this engine printed; the rule that a lane commits only outside the spine paths.</td>
+<td data-heading="File"><code>FIRST-SET.md</code></td>
+<td data-heading="Role">The first unit of work after genesis, one lane and one requirement from dispatch to a ratified merge, every verb in order with the lines a measured run of this engine printed; the rule that a lane commits only outside the spine paths.</td>
 </tr>
 <tr>
-<td><code>FIRST-SET.rtf</code></td>
-<td>Its rich-text rendering.</td>
+<td data-heading="File"><code>FIRST-SET.rtf</code></td>
+<td data-heading="Role">Its rich-text rendering.</td>
 </tr>
 <tr>
-<td><code>SUBAGENTS.md</code></td>
-<td>The subagent roster as the ninth Phase 4 decision: canon §1.3's four classes, the <code>tools:</code> line per class, the roster through <code>PROJECT_AGENT_ALLOWLIST</code>, loadability proven by one live spawn; <code>genesis.sh check</code> refuses by name an allow-listed subagent with no definition file.</td>
+<td data-heading="File"><code>SUBAGENTS.md</code></td>
+<td data-heading="Role">The subagent roster as the ninth Phase 4 decision: canon §1.3's four classes, the <code>tools:</code> line per class, the roster through <code>PROJECT_AGENT_ALLOWLIST</code>, loadability proven by one live spawn; <code>genesis.sh check</code> refuses by name an allow-listed subagent with no definition file.</td>
 </tr>
 <tr>
-<td><code>SUBAGENTS.rtf</code></td>
-<td>Its rich-text rendering.</td>
+<td data-heading="File"><code>SUBAGENTS.rtf</code></td>
+<td data-heading="Role">Its rich-text rendering.</td>
 </tr>
 <tr>
-<td><code>00-PASTE-THIS.txt</code></td>
-<td>The Phase 1 paste: the lines a prospective adopter gives a chat session with the decision kit attached, which make the session prove its reading before it judges and end with adopt or do not adopt. Also the decision kit's first file.</td>
+<td data-heading="File"><code>00-PASTE-THIS.txt</code></td>
+<td data-heading="Role">The Phase 1 paste: the lines a prospective adopter gives a chat session with the decision kit attached, which make the session prove its reading before it judges and end with adopt or do not adopt. Also the decision kit's first file.</td>
 </tr>
 <tr>
-<td><code>genesis.conf.example</code></td>
-<td>The shape of <code>genesis.conf</code>, the file <code>bash genesis.sh</code> reads: the project token, the remote, and the six slot values, one per line.</td>
+<td data-heading="File"><code>genesis.conf.example</code></td>
+<td data-heading="Role">The shape of <code>genesis.conf</code>, the file <code>bash genesis.sh</code> reads: the project token, the remote, and the six slot values, one per line.</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <h2 id="s10">10 Release integrity and the release envelope</h2>
 <p><strong>Canon anchor: §11 packaging and adoption (the versioned manifest and the companion sealed archive).</strong></p>
 <p><strong>In-zip integrity and provenance:</strong></p>
-<table>
+<div class="scrollTable" tabindex="0"><table>
 <thead>
 <tr>
 <th>File</th>
@@ -965,27 +927,27 @@ a{color:inherit}
 </thead>
 <tbody>
 <tr>
-<td><code>MANIFEST.sha256</code></td>
-<td>The per-file fingerprint manifest, one row per shipped file; <code>shasum -c</code> inside the unzipped package is the adopter's second verify surface. Its own sha256 is the package self sha.</td>
+<td data-heading="File"><code>MANIFEST.sha256</code></td>
+<td data-heading="Role">The per-file fingerprint manifest, one row per shipped file; <code>shasum -c</code> inside the unzipped package is the adopter's second verify surface. Its own sha256 is the package self sha.</td>
 </tr>
 <tr>
-<td><code>PROVENANCE.tsv</code></td>
-<td>One row per file: kind (origin, derived, canon, package), disposition, source at the pin and sha256. The extraction law and the pin are in its header.</td>
+<td data-heading="File"><code>PROVENANCE.tsv</code></td>
+<td data-heading="Role">One row per file: kind (origin, derived, canon, package), disposition, source at the pin and sha256. The extraction law and the pin are in its header.</td>
 </tr>
 <tr>
-<td><code>CHANGELOG.md</code></td>
-<td>The versioned public account, both axes on every entry, slot-contract changes under their own heading, known residue by class.</td>
+<td data-heading="File"><code>CHANGELOG.md</code></td>
+<td data-heading="Role">The versioned public account, both axes on every entry, slot-contract changes under their own heading, known residue by class.</td>
 </tr>
 <tr>
-<td><code>CITATION.cff</code></td>
-<td>The citation metadata, both axes carried.</td>
+<td data-heading="File"><code>CITATION.cff</code></td>
+<td data-heading="Role">The citation metadata, both axes carried.</td>
 </tr>
 <tr>
-<td><code>ENGINE-MAP.md</code></td>
-<td>This file: the inventory of the engine, every zip path a row with its role and canon anchor, the core-read files marked. Re-derived at every release; the release gate checks it against the zip both ways (0 missing, 0 extra, 0 duplicate). <strong>Core read, every seat.</strong></td>
+<td data-heading="File"><code>ENGINE-MAP.md</code></td>
+<td data-heading="Role">This file: the inventory of the engine, every zip path a row with its role and canon anchor, the core-read files marked. Re-derived at every release; the release gate checks it against the zip both ways (0 missing, 0 extra, 0 duplicate). <strong>Core read, every seat.</strong></td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>The loose release layer, beside the zip</strong> (not zip members; listed here so the envelope is whole): <code>README.md</code> the front door and the map of the release; <code>README.rtf</code> its rich-text rendering; <code>LICENSE.md</code> the licensing envelope, engine under Apache 2.0 with the Commons Clause, the canon file carved out under CC BY 4.0; copies of <code>MANIFEST.sha256</code> and <code>PROVENANCE.tsv</code>; and <code>SHA256SUMS</code>, seven rows (the engine zip, the decision kit zip, the two copies, the README pair and the license), the first verify surface, checked before anything is unzipped. The zip carries no license or README member of its own: the license reaches a zip-only recipient through the cover's pointer and the release page, which is why the loose layer travels with the zip.</p>
 <hr />
 <h2 id="s11">Execution wiring, the whole engine as a timeline</h2>
@@ -1000,19 +962,6 @@ a{color:inherit}
 <h2 id="s12">Coverage account</h2>
 <p><strong>The engine zip is 189 files, every one a row above, and 6 loose files beside it</strong> (README.md, README.rtf, LICENSE.md, SHA256SUMS and the two zips; <code>gmaa-decide_v2.7.2.zip</code> is four of the zip's members copied flat). By area: area 1 carries 3; area 2 carries 33; area 3 carries 25; area 4 carries 20; area 5 carries 10; area 6 carries 7; area 7 carries 21; area 8 carries 41; area 9 carries 24; area 10 carries 5; total 189. Every zip path appears exactly once across the tables and every table path exists in the zip; the release gate re-runs that check at every candidate and fails on one missing, extra or duplicate row.</p>
 <p>By provenance, <code>PROVENANCE.tsv</code>'s own kinds: 150 origin files byte-equal to the upstream pin (the upstream's whole functional closure: the wired scripts, hooks and probes, and its contracts, indexes and documents), 1 derived index (the governance index, regenerated by the shipped generator, one frame line differing from the pin's blob), 1 public canon, 35 package-authored members (the adoption documents and their renderings, the skeletons, <code>genesis.sh</code>, and this map), plus the manifest and the provenance table: 189.</p>
-<p>Two absences are load-bearing and named: <code>seats.yaml</code> does not ship (the adopter's roster, written in Phase 4 from the skeleton; <code>genesis.sh</code> reads it and derives the registry from it, and the boot check reads it as the genesis marker from the moment it exists), and no update classifier ships (the upgrade runbook is manual).</p>
-</article>
-  </div>
+<p>Two absences are load-bearing and named: <code>seats.yaml</code> does not ship (the adopter's roster, written in Phase 4 from the skeleton; <code>genesis.sh</code> reads it and derives the registry from it, and the boot check reads it as the genesis marker from the moment it exists), and no update classifier ships (the upgrade runbook is manual).</p></div></main><footer><div class="wrap"><a class="logo" href="/"><svg width="39" height="36" viewBox="0 0 40 36" aria-hidden="true"><path fill="currentColor" fill-rule="evenodd" d="M0 31 13 5h8L8 31zm12 0L25 5h3l12 26h-8l-6-13-6 13z"/></svg>GMAA<span>.AI</span></a><p>Governed Multi-Agent Architecture</p></div><div class="wrap siteLinks"><a href="/thesis.html">Thesis</a><a href="/canon.html">The Canon</a><a href="/how-it-works.html">How it works</a><a href="/applications.html">Use cases</a><a href="/field-notes.html">Field notes</a><a href="/field-evidence.html">Field evidence</a><a href="/engine-map.html">Engine map</a><a href="/operator-guide.html">Operator’s guide</a><a href="/versions.html">Versions</a></div></footer>
 
-  <footer style="border-top: 1px solid rgb(221, 227, 229); margin-top: 26px; padding: 20px 2px 34px; font-family: &quot;IBM Plex Mono&quot;, monospace; font-size: 11px; color: rgb(126, 138, 144); line-height: 1.8;">
-    GMAA &middot; Governed Multi-Agent Architecture &middot; <a class="footlink" href="/">gmaa.ai</a> &middot; <a class="footlink" href="/versions.html">Versions</a> &middot; <a class="footlink" href="/operator-guide.html">Operator&rsquo;s guide</a> &middot; cite by version &middot; Spec CC BY 4.0 &middot; Engine Apache 2.0 with Commons Clause
-  </footer>
-
-</div></div>
-<script>
-const links=[...document.querySelectorAll('.toc a')];const map=new Map(links.map(a=>[a.dataset.t,a]));
-const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.remove('active'));const a=map.get(e.target.id);if(a)a.classList.add('active');}})},{rootMargin:'0px 0px -75% 0px'});
-document.querySelectorAll('.art h2[id]').forEach(h=>obs.observe(h));
-</script>
-</body>
-</html>
+<script>const menu=document.querySelector('.menu');menu.onclick=()=>menu.setAttribute('aria-expanded',document.querySelector('header nav').classList.toggle('open'));if(matchMedia('(max-width:780px)').matches)document.querySelector('.contents details').open=false;</script></body></html>
