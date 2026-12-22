@@ -16,7 +16,13 @@ if (tabs) {
     if (target) target.scrollIntoView({block:'start'})
   }
   function reveal() {
-    const entry = entries.find(candidate => '#' + candidate.id === location.hash)
+    const anchor = document.getElementById(location.hash.slice(1))
+    if (anchor === filters[1] || anchor === filters[2]) {
+      show(filters.indexOf(anchor))
+      tabs.scrollIntoView({block:'start'})
+      return
+    }
+    const entry = anchor?.closest('details[name="examples"]')
     if (entry) show(0,entry)
   }
   tabs.hidden = false
@@ -25,6 +31,11 @@ if (tabs) {
   reveal()
 } else {
   if (new URLSearchParams(location.search).get('view') === 'cases') location.replace('/applications.html')
+  function revealClaim() {
+    if (location.hash === '#claimed') select('#claimed').open = true
+  }
+  window.addEventListener('hashchange',revealClaim)
+  revealClaim()
   const next = select('#another')
   let index = stories.length - 1
   next.hidden = false

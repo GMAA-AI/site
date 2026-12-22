@@ -237,3 +237,9 @@ header nav.open a{padding-block:12px}
 }[hidden]{display:none!important}
 main.homeBody{padding:0}
 .explain{border-bottom:1px solid var(--line)}
+.credit{font-size:1rem;line-height:1.5;color:white;font-weight:500;margin-top:22px}
+.hero .credit{margin:-15px 0 30px}
+#is-gmaa-the-solution h2,#what-it-does-not-claim h2{font-size:clamp(2rem,3.2vw,3rem)}
+#is-gmaa-the-solution{margin-bottom:36px}
+#what-it-does-not-claim{margin-top:32px}
+#faq summary{font-size:1.25rem;line-height:1.35}

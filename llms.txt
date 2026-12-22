@@ -1,6 +1,6 @@
 # GMAA, Governed Multi-Agent Architecture
 
-> GMAA is an architectural framework for coding systems with multiple agents. It runs on Claude Code and Grok Build and authorizes the complete set of pending changes, not only each change alone. Approval of each change stays in place. GMAA adds one accountable human, in a governed seat independent of every agent, who ratifies the whole set against the rules the system must keep before anything commits. The unit of authorization is the set.
+> Governed Multi-Agent Architecture (GMAA) helps teams using Claude Code or Grok Build review changes from multiple AI agents. Each change is reviewed individually. Before any change reaches the main branch, GMAA checks the complete pending set and requires authorization for the set as a whole. A standing approval can cover recurring work within its recorded, versioned limits. If the work is covered and the checks find no conflict, the operator does not have to approve it again. A conflict stops the affected work. The operator retains final authority over new decisions about budgets, publishing, core rules, and changes across areas of responsibility. See Section 10 of the Canon at https://gmaa.ai/canon.html#s10.
 
 Key facts:
 - Author and operator: Israel Heskiel
